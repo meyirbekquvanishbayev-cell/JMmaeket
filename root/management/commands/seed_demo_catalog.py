@@ -2,6 +2,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import BaseCommand
+from django.utils.text import slugify
 
 from root.models import Category, Product
 
@@ -285,6 +286,66 @@ DEMO_CATALOG = [
 ]
 
 
+def wrap_label(text, max_chars=18):
+    words = text.split()
+    lines = []
+    current = ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        if len(candidate) <= max_chars:
+            current = candidate
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines[:3]
+
+
+def make_product_svg(product_name, category_name):
+    from html import escape
+
+    name_lower = product_name.lower()
+    if any(word in name_lower for word in ("daftar", "bloknot")):
+        icon = '<rect x="240" y="170" width="320" height="390" rx="34" fill="#fffaf4" stroke="#18130f" stroke-width="18"/><path d="M280 220h240M280 280h240M280 340h240M280 400h240M280 460h240" stroke="#d66a1f" stroke-width="12"/>'
+    elif any(word in name_lower for word in ("ruchka", "qalam")):
+        icon = '<g transform="rotate(-38 400 360)"><rect x="360" y="150" width="80" height="430" rx="40" fill="#c62f25"/><rect x="360" y="150" width="80" height="120" rx="40" fill="#d66a1f"/><path d="M360 520l40 100 40-100z" fill="#18130f"/></g>'
+    elif any(word in name_lower for word in ("termos", "suv", "ichimlik", "idish")):
+        icon = '<rect x="300" y="210" width="200" height="380" rx="55" fill="#edf4e8" stroke="#18130f" stroke-width="18"/><rect x="350" y="150" width="100" height="85" rx="25" fill="#d66a1f"/><path d="M330 330h140" stroke="#d66a1f" stroke-width="18"/>'
+    elif any(word in name_lower for word in ("ryukzak", "sumka", "sumkachasi", "yelkama")):
+        icon = '<path d="M220 330q0-150 180-150t180 150v260H220z" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><path d="M300 330v-70q0-50 100-50t100 50v70" fill="none" stroke="#18130f" stroke-width="18"/><rect x="280" y="410" width="240" height="110" rx="18" fill="#fffaf4" stroke="#18130f" stroke-width="12"/>'
+    elif any(word in name_lower for word in ("kabel", "usb")):
+        icon = '<path d="M210 390h380" stroke="#18130f" stroke-width="55" stroke-linecap="round"/><rect x="150" y="340" width="100" height="100" rx="15" fill="#d66a1f"/><rect x="550" y="340" width="100" height="100" rx="15" fill="#c62f25"/>'
+    elif any(word in name_lower for word in ("kepka", "belbog")):
+        icon = '<path d="M210 390q190-180 380 0v90H210z" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><path d="M590 480q100 20 120 70H560z" fill="#c62f25" stroke="#18130f" stroke-width="18"/>'
+    elif any(word in name_lower for word in ("gilam", "mashq")):
+        icon = '<rect x="170" y="220" width="460" height="360" rx="45" fill="#d66a1f" stroke="#18130f" stroke-width="18" transform="rotate(-8 400 400)"/><path d="M230 350q170 100 340 0M230 430q170 100 340 0" fill="none" stroke="#fffaf4" stroke-width="12"/>'
+    elif any(word in name_lower for word in ("arqon", "sakrash")):
+        icon = '<path d="M220 520q180-360 360 0" fill="none" stroke="#c62f25" stroke-width="28" stroke-linecap="round"/><circle cx="220" cy="520" r="35" fill="#18130f"/><circle cx="580" cy="520" r="35" fill="#18130f"/>'
+    elif any(word in name_lower for word in ("telefon", "stend", "stol")):
+        icon = '<rect x="260" y="170" width="280" height="420" rx="35" fill="#edf4e8" stroke="#18130f" stroke-width="18"/><rect x="300" y="220" width="200" height="310" rx="18" fill="#18130f"/><circle cx="400" cy="560" r="18" fill="#d66a1f"/>'
+    elif any(word in name_lower for word in ("quti", "qutisi", "organayzer", "organizer")):
+        icon = '<rect x="210" y="260" width="380" height="330" rx="28" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><rect x="210" y="260" width="380" height="90" rx="28" fill="#ed8b38" stroke="#18130f" stroke-width="18"/><path d="M350 250h100v-55H350z" fill="#fffaf4" stroke="#18130f" stroke-width="12"/>'
+    elif any(word in name_lower for word in ("tarog", "tarogi", "soch")):
+        icon = '<rect x="390" y="150" width="70" height="430" rx="35" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><path d="M300 560l100-170 100 170" fill="none" stroke="#18130f" stroke-width="18"/>'
+    else:
+        icon = '<circle cx="400" cy="360" r="210" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><path d="M300 390l70 70 140-170" fill="none" stroke="#fffaf4" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>'
+
+    label_lines = wrap_label(product_name)
+    label_svg = "".join(
+        f'<text x="400" y="{650 + index * 42}" text-anchor="middle" fill="#18130f" font-family="Arial,sans-serif" font-size="34" font-weight="700">{escape(line)}</text>'
+        for index, line in enumerate(label_lines)
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<rect width="800" height="800" rx="48" fill="#f6efe4"/>
+<rect x="35" y="35" width="730" height="730" rx="38" fill="#fffaf4" stroke="#e1cfbb" stroke-width="8"/>
+<text x="400" y="105" text-anchor="middle" fill="#a64020" font-family="Arial,sans-serif" font-size="24" font-weight="700">{escape(category_name.upper())}</text>
+{icon}
+{label_svg}
+</svg>'''
+
+
 class Command(BaseCommand):
     help = "JMmarket uchun namuna kategoriya va mahsulotlarni qo‘shadi."
 
@@ -310,9 +371,17 @@ class Command(BaseCommand):
                     },
                 )
                 product_count += int(created)
-                image_path = Path(settings.BASE_DIR) / "root" / "static" / "root" / "products" / product_data["image_file"]
-                if image_path.is_file() and not product.image_url:
-                    product.image_url = f"/static/root/products/{product_data['image_file']}"
+                image_dir = Path(settings.BASE_DIR) / "root" / "static" / "root" / "products" / "named"
+                image_dir.mkdir(parents=True, exist_ok=True)
+                image_slug = slugify(product_data["name"]) or f"mahsulot-{product.pk}"
+                image_path = image_dir / f"{image_slug}.svg"
+                if not image_path.is_file():
+                    image_path.write_text(
+                        make_product_svg(product_data["name"], category_data["category"]),
+                        encoding="utf-8",
+                    )
+                if not product.uploaded_image:
+                    product.image_url = f"/static/root/products/named/{image_slug}.svg"
                     product.save(update_fields=["image_url"])
 
         self.stdout.write(self.style.SUCCESS(

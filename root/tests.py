@@ -50,6 +50,17 @@ class AdminFeaturesTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "root/style.css")
 
+    def test_catalog_product_images_match_name_label_assets(self):
+        from django.core.management import call_command
+
+        call_command("seed_demo_catalog")
+        products = Product.objects.all()
+        self.assertGreaterEqual(products.count(), 51)
+        for product in products:
+            if product.uploaded_image or product.name == "Sinov mahsuloti":
+                continue
+            self.assertTrue(product.image_url.startswith("/static/root/products/named/"))
+
     def test_registration_page_is_clear_and_enforces_a_strong_password(self):
         self.client.logout()
         page = self.client.get(reverse("register"))

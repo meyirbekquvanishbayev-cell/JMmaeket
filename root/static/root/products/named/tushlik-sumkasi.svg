@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<rect width="800" height="800" rx="48" fill="#f6efe4"/>
+<rect x="35" y="35" width="730" height="730" rx="38" fill="#fffaf4" stroke="#e1cfbb" stroke-width="8"/>
+<text x="400" y="105" text-anchor="middle" fill="#a64020" font-family="Arial,sans-serif" font-size="24" font-weight="700">MAKTAB VA O‘QUV</text>
+<path d="M220 330q0-150 180-150t180 150v260H220z" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><path d="M300 330v-70q0-50 100-50t100 50v70" fill="none" stroke="#18130f" stroke-width="18"/><rect x="280" y="410" width="240" height="110" rx="18" fill="#fffaf4" stroke="#18130f" stroke-width="12"/>
+<text x="400" y="650" text-anchor="middle" fill="#18130f" font-family="Arial,sans-serif" font-size="34" font-weight="700">Tushlik sumkasi</text>
+</svg>

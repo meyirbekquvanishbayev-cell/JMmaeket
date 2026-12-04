@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<rect width="800" height="800" rx="48" fill="#f6efe4"/>
+<rect x="35" y="35" width="730" height="730" rx="38" fill="#fffaf4" stroke="#e1cfbb" stroke-width="8"/>
+<text x="400" y="105" text-anchor="middle" fill="#a64020" font-family="Arial,sans-serif" font-size="24" font-weight="700">KIYIM-KECHAK</text>
+<path d="M210 390q190-180 380 0v90H210z" fill="#d66a1f" stroke="#18130f" stroke-width="18"/><path d="M590 480q100 20 120 70H560z" fill="#c62f25" stroke="#18130f" stroke-width="18"/>
+<text x="400" y="650" text-anchor="middle" fill="#18130f" font-family="Arial,sans-serif" font-size="34" font-weight="700">Sozlanadigan kepka</text>
+</svg>
