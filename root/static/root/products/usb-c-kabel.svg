@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#f6f3ec"/><ellipse cx="512" cy="808" rx="400" ry="88" fill="#e4dfd2"/>
+<path d="M300 700 C260 430 420 300 512 300 C604 300 764 430 724 700" fill="none" stroke="#4a544d" stroke-width="34"/><rect x="245" y="610" width="85" height="70" rx="18" fill="#7e9184" stroke="#4a544d" stroke-width="5"/><rect x="694" y="610" width="85" height="70" rx="18" fill="#7e9184" stroke="#4a544d" stroke-width="5"/>
+<text x="512" y="890" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" fill="#3a483f">USB-C kabel</text>
+</svg>

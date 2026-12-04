@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="module" style="padding:18px;margin-bottom:20px;">
+  <h2>Hisobot davri</h2>
+  <form method="get" style="display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:12px;">
+    <label>Boshlanish sanasi<br><input type="date" name="start" value="{{ start_date|date:'Y-m-d' }}" required></label>
+    <label>Tugash sanasi<br><input type="date" name="end" value="{{ end_date|date:'Y-m-d' }}" required></label>
+    <button class="button" type="submit">Hisobotni ko‘rish</button>
+  </form>
+</div>
+
+<div class="module" style="padding:18px;margin-bottom:20px;">
+  <h2>Natijalar</h2>
+  <p><strong>Buyurtmalar:</strong> {{ order_count }} &nbsp; | &nbsp;
+    <strong>Yetkazilgan:</strong> {{ delivered_count }} &nbsp; | &nbsp;
+    <strong>To‘lovi tasdiqlangan:</strong> {{ paid_count }} &nbsp; | &nbsp;
+    <strong>Tushum:</strong> {{ revenue|floatformat:0 }} so‘m</p>
+  <p>Tushumga faqat yetkazilgan va admin panelda “To‘langan” deb belgilangan buyurtmalar kiradi.</p>
+</div>
+
+<div class="module" style="padding:18px;margin-bottom:20px;">
+  <h2>Eng ko‘p sotilgan mahsulotlar (to‘lovi tasdiqlangan)</h2>
+  {% if top_products %}
+  <table style="width:100%;">
+    <thead><tr><th style="text-align:left;">Mahsulot</th><th style="text-align:right;">Sotilgan</th><th style="text-align:right;">Savdo summasi</th></tr></thead>
+    <tbody>{% for product in top_products %}
+      <tr><td>{{ product.product_name }}</td><td style="text-align:right;">{{ product.quantity_sold }} dona</td><td style="text-align:right;">{{ product.revenue|floatformat:0 }} so‘m</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  {% else %}<p>Tanlangan davrda yetkazilgan buyurtma topilmadi.</p>{% endif %}
+</div>
+
+<div class="module" style="padding:18px;">
+  <h2>Kunlik tushum (to‘lovi tasdiqlangan)</h2>
+  <table style="width:100%;">
+    <thead><tr><th style="text-align:left;">Sana</th><th style="text-align:right;">Yetkazilgan buyurtmalar</th><th style="text-align:right;">Savdo</th></tr></thead>
+    <tbody>{% for day in daily_sales %}
+      <tr><td>{{ day.date|date:"d.m.Y" }}</td><td style="text-align:right;">{{ day.orders }}</td><td style="text-align:right;">{{ day.revenue|floatformat:0 }} so‘m</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

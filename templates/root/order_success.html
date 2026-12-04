@@ -1,0 +1,28 @@
+{% extends 'root/base.html' %}
+{% block title %}Buyurtma qabul qilindi — JMmarket{% endblock %}
+{% block content %}
+<section class="container success-wrap"><div class="success-card"><span class="success-check">✓</span><span class="eyebrow">Rahmat!</span><h1>Buyurtmangiz qabul qilindi</h1><p>Buyurtma raqami <strong>#{{ order.pk }}</strong>. JMmarket jamoasi buyurtmangizni ko‘rib chiqadi.</p><p><strong>To‘lov usuli:</strong> {{ order.get_payment_method_display }}</p>{% if order.payment_method == 'click_payme' %}<p>Operator buyurtmani tasdiqlagach, Click/Payme to‘lov havolasini yuboradi. Hozircha saytda to‘lov amalga oshirilmagan.</p>{% elif order.payment_method == 'card_on_delivery' %}<p>Yetkazishda kuryerda terminal mavjudligini telefon orqali tasdiqlab oling.</p>{% else %}<p>To‘lovni buyurtma yetkazilganda naqd pulda qilasiz.</p>{% endif %}<a class="button button-dark" href="{% url 'products' %}">Xaridni davom ettirish <span aria-hidden="true">→</span></a></div></section>
+{% if order.status == 'completed' %}
+<section class="container feedback-section">
+  <div class="section-heading"><div><span class="eyebrow">Buyurtma yetkazildi</span><h2>Mahsulotdan foydalanganingizni ayting</h2><p>Bu fikr boshqa xaridorlarga tanlashda yordam beradi.</p></div></div>
+  <div class="feedback-list">{% for row in review_rows %}<article class="feedback-card"><div class="feedback-product"><span class="feedback-product-icon">✳</span><div><strong>{{ row.item.product_name }}</strong><small>{{ row.item.quantity }} dona</small></div></div>{% if row.review %}<div class="existing-review"><span class="review-stars" aria-label="{{ row.review.get_rating_display }} baho">{% for star in "12345" %}{% if forloop.counter <= row.review.rating %}★{% else %}☆{% endif %}{% endfor %}</span><p>“{{ row.review.usage_note }}”</p><span>Fikringizni tahrirlashingiz mumkin.</span></div>{% endif %}<form class="feedback-form" method="post">{% csrf_token %}<input type="hidden" name="item_id" value="{{ row.item.pk }}"><fieldset class="rating-field"><legend>{{ row.form.rating.label }}</legend><div class="star-rating-options">{% for radio in row.form.rating %}<label class="rating-choice" title="{{ radio.choice_label }}">{% if radio.tag %}{{ radio.tag }}{% endif %}<span class="rating-star" aria-hidden="true">★</span><small>{{ forloop.counter }}</small></label>{% endfor %}</div>{% if row.form.rating.errors %}<div class="field-error">{{ row.form.rating.errors|join:', ' }}</div>{% endif %}</fieldset><div class="form-field"><label for="{{ row.form.usage_note.id_for_label }}">{{ row.form.usage_note.label }}</label>{{ row.form.usage_note }}{% if row.form.usage_note.errors %}<div class="field-error">{{ row.form.usage_note.errors|join:', ' }}</div>{% endif %}</div><button class="button button-dark" type="submit">{% if row.review %}Fikrni yangilash{% else %}Fikrni yuborish{% endif %} <span aria-hidden="true">→</span></button></form></article>{% endfor %}</div>
+</section>
+{% else %}
+<section class="container delivery-note"><span class="delivery-note-icon">↗</span><div><strong>Mahsulotni yetkazib olgach, tajribangizni yozib qoldiring.</strong><p>Buyurtma yetkazilgan deb belgilangach, ushbu tasdiqlash sahifasiga qayting. Sahifani saqlab qo‘ysangiz, keyin fikr yozishingiz oson bo‘ladi. Fikringiz mahsulot sahifasida boshqa xaridorlarga ko‘rinadi.</p></div></section>
+{% endif %}
+<script>
+  document.querySelectorAll(".feedback-card").forEach((card) => {
+    const inputs = Array.from(card.querySelectorAll(".rating-choice input"));
+    const updateStars = () => {
+      const selected = card.querySelector(".rating-choice input:checked");
+      const value = selected ? Number(selected.value) : 0;
+      card.querySelectorAll(".rating-choice").forEach((choice) => {
+        const choiceValue = Number(choice.querySelector("input").value);
+        choice.classList.toggle("is-selected", choiceValue <= value);
+      });
+    };
+    inputs.forEach((input) => input.addEventListener("change", updateStars));
+    updateStars();
+  });
+</script>
+{% endblock %}

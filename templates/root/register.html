@@ -1,0 +1,59 @@
+{% extends 'root/base.html' %}
+{% block title %}Ro‘yxatdan o‘tish — JMmarket{% endblock %}
+{% block content %}
+<section class="container auth-wrap">
+  <div class="auth-card register-card">
+    <div class="register-heading">
+      <div><span class="eyebrow">JMmarket hisobini oching</span><h1>Ro‘yxatdan o‘tish</h1></div>
+      <span class="register-step">1 / 1</span>
+    </div>
+    <p class="auth-intro">Hisob bilan buyurtmalar tarixi, saqlangan manzil va sharhlar bitta joyda bo‘ladi.</p>
+    <form method="post" class="auth-form register-form">{% csrf_token %}
+      {% for field in form %}
+      <div class="form-field register-field{% if 'password' in field.name %} password-field{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        <div class="password-input-wrap">{{ field }}{% if 'password' in field.name %}<button class="password-toggle" type="button" aria-label="Parolni ko‘rsatish" data-password-toggle="{{ field.id_for_label }}">Ko‘rsatish</button>{% endif %}</div>
+        {% if field.errors %}<div class="field-error">{{ field.errors|join:', ' }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <div class="password-strength" id="password-strength">
+        <strong>Yaxshi parol shartlari</strong>
+        <div><span data-password-rule="length">○ 8 ta belgi</span><span data-password-rule="letter">○ Lotin harfi</span><span data-password-rule="number">○ Raqam</span></div>
+      </div>
+      {% if form.non_field_errors %}<div class="auth-error">{{ form.non_field_errors|join:', ' }}</div>{% endif %}
+      <button class="button button-dark auth-submit" type="submit">Hisob yaratish <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Hisobingiz bormi? <a href="{% url 'login' %}">Kiring</a></p>
+  </div>
+</section>
+<script>
+  document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.passwordToggle);
+      if (!input) return;
+      const visible = input.type === "text";
+      input.type = visible ? "password" : "text";
+      button.textContent = visible ? "Ko‘rsatish" : "Yashirish";
+      button.setAttribute("aria-label", visible ? "Parolni ko‘rsatish" : "Parolni yashirish");
+    });
+  });
+  const passwordInput = document.getElementById("id_password1");
+  if (passwordInput) {
+    passwordInput.addEventListener("input", () => {
+      const value = passwordInput.value;
+      const rules = {
+        length: value.length >= 8,
+        letter: /[A-Za-z]/.test(value),
+        number: /\d/.test(value),
+      };
+      Object.entries(rules).forEach(([name, passed]) => {
+        const item = document.querySelector(`[data-password-rule="${name}"]`);
+        if (item) {
+          item.textContent = `${passed ? "✓" : "○"} ${item.textContent.replace(/^[✓○]\s*/, "")}`;
+          item.classList.toggle("passed", passed);
+        }
+      });
+    });
+  }
+</script>
+{% endblock %}

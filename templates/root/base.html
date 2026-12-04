@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18130f">
+  <title>{% block title %}JMmarket — qulay xaridlar{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'root/style.css' %}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="{% url 'home' %}" aria-label="JMmarket bosh sahifa"><span class="brand-mark">JM</span><span>JMmarket</span></a>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a href="{% url 'home' %}">Bosh sahifa</a>
+        <a href="{% url 'products' %}">Mahsulotlar</a>
+        <a href="{% url 'product_matcher' %}">Menga mosini top</a>
+      </nav>
+      <div class="account-links">
+        {% if user.is_authenticated %}
+          <a class="account-link" href="{% url 'profile' %}">{{ user.username }}</a>
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="logout-button" type="submit">Chiqish</button></form>
+        {% else %}
+          <a class="account-link" href="{% url 'login' %}">Kirish</a>
+          <a class="register-link" href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
+        {% endif %}
+      </div>
+      <a class="cart-link" href="{% url 'cart' %}"><span aria-hidden="true">▣</span> Savat</a>
+    </div>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="container message-stack" aria-live="polite">
+        {% for message in messages %}<div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">JM</span><span>JMmarket</span></a>
+      <p>O‘zingizga kerakli mahsulotlarni qulay toping va buyurtma bering.</p>
+      <span>© {% now "Y" %} JMmarket</span>
+    </div>
+  </footer>
+</body>
+</html>

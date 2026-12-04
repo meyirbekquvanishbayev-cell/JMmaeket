@@ -1,0 +1,64 @@
+{% extends 'root/base.html' %}
+{% block title %}Mening profilim — JMmarket{% endblock %}
+{% block content %}
+<section class="container page-intro">
+  <span class="eyebrow">JMmarket hisobingiz</span>
+  <h1>Salom, {{ user.username }}</h1>
+  <p>
+    {% if user.email %}{{ user.email }} · {% endif %}
+    {% if user.customer_profile.phone %}{{ user.customer_profile.phone }} · {% endif %}
+    Bu yerda hisobingiz bilan bergan buyurtmalaringiz ko‘rinadi.
+  </p>
+</section>
+<section class="container profile-section">
+  <div class="profile-heading">
+    <div><span class="eyebrow">Buyurtmalar tarixi</span><h2>Mening buyurtmalarim</h2></div>
+    <a class="button button-dark" href="{% url 'products' %}">Xarid qilish <span aria-hidden="true">→</span></a>
+  </div>
+  {% if orders %}
+  <div class="order-list">
+    {% for order in orders %}
+    <article class="order-card">
+      <div class="order-main">
+        <span class="order-number">Buyurtma #{{ order.pk }}</span>
+        <span class="order-date">{{ order.created_at|date:'d.m.Y, H:i' }}</span>
+      </div>
+      <div class="order-products">
+        {% for item in order.items.all %}<span>{{ item.product_name }} × {{ item.quantity }}</span>{% endfor %}
+      </div>
+      <div class="order-end">
+        <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span>
+        <strong>{{ order.total|floatformat:0 }} so‘m</strong>
+        {% if order.status == 'completed' %}<a class="profile-review-link" href="{% url 'order_success' order.review_key %}">Sharhlarni ko‘rish / yozish</a>{% endif %}
+      </div>
+      {% if order.status == 'completed' %}
+      <div class="order-reviews">
+        <h3>Sharhlar</h3>
+        {% for item in order.items.all %}
+          {% if item.review %}
+          <div class="profile-review">
+            <strong>{{ item.product_name }}</strong>
+            <span class="review-stars" aria-label="{{ item.review.get_rating_display }} baho">
+              {% for star in "12345" %}{% if forloop.counter <= item.review.rating %}★{% else %}☆{% endif %}{% endfor %}
+            </span>
+            <p>“{{ item.review.usage_note }}”</p>
+          </div>
+          {% else %}
+          <p class="profile-review-empty">{{ item.product_name }} bo‘yicha sharh hali yozilmagan.</p>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state profile-empty">
+    <span class="empty-icon">▣</span>
+    <h2>Hozircha buyurtma yo‘q</h2>
+    <p>Buyurtma berganingizda u shu yerda ko‘rinadi.</p>
+    <a class="button button-dark" href="{% url 'products' %}">Mahsulotlarni ko‘rish</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

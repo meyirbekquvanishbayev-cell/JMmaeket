@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#f6f3ec"/><ellipse cx="512" cy="808" rx="400" ry="88" fill="#e4dfd2"/>
+<rect x="230" y="410" width="564" height="350" rx="30" fill="#7e9184" stroke="#4a544d" stroke-width="5"/><rect x="230" y="410" width="564" height="60" fill="#919f92"/><rect x="330" y="470" width="20" height="290" fill="#4a544d"/><rect x="680" y="470" width="20" height="290" fill="#4a544d"/>
+<text x="512" y="890" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" fill="#3a483f">Stol organizatori</text>
+</svg>

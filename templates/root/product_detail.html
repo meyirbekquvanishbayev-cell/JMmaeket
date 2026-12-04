@@ -1,0 +1,59 @@
+{% extends 'root/base.html' %}
+{% block title %}{{ product.name }} — JMmarket{% endblock %}
+{% block content %}
+<section class="container detail-page">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">Bosh sahifa</a><span>/</span><a href="{% url 'products' %}">Mahsulotlar</a><span>/</span><span>{{ product.name }}</span></div>
+  <div class="detail-layout">
+    <div class="detail-image">{% if product.display_image_url %}<img src="{{ product.display_image_url }}" alt="{{ product.name }}">{% else %}<span class="image-placeholder" aria-hidden="true">JM</span>{% endif %}</div>
+    <div class="detail-info"><a class="product-category" href="{% url 'products' %}?category={{ product.category_id }}">{{ product.category.name }}</a><h1>{{ product.name }}</h1>
+      {% if product.stock %}<span class="availability"><span></span> Omborda {{ product.stock }} dona bor</span>{% else %}<span class="unavailable">Hozirda qolmagan</span>{% endif %}
+      <strong class="detail-price">{% if product.has_discount %}<del>{{ product.price|floatformat:0 }} so‘m</del> {% endif %}{{ product.current_price|floatformat:0 }} <span>so‘m</span></strong>
+      {% if product.description %}<div class="detail-description">{{ product.description|linebreaksbr }}</div>{% endif %}
+      {% if product.use_cases %}<div class="use-case-box"><strong>Qanday holatlarda foydali?</strong><p>{{ product.use_cases }}</p></div>{% endif %}
+      <div class="quality-note"><span class="quality-icon">✳</span><span><strong>{{ product.get_quality_tier_display }}</strong><small>Tavsiya darajasini do‘kon mahsulot ma’lumotiga qarab belgilaydi.</small></span></div>
+      {% if product.stock %}<form action="{% url 'cart_add' product.pk %}" method="post">{% csrf_token %}<input type="hidden" name="next" value="{% url 'cart' %}"><button class="button button-dark detail-add" type="submit">Savatga qo‘shish <span aria-hidden="true">→</span></button></form>{% else %}<button class="button button-muted detail-add" disabled>Mahsulot qolmagan</button>{% endif %}
+      <p class="detail-note">Buyurtma yuborilgach, yetkazib berish tafsilotlarini kelishib olasiz.</p>
+    </div>
+  </div>
+</section>
+<section class="container review-section" id="product-comments">
+  <div class="section-heading"><div><span class="eyebrow">Sotib olganlar tajribasi</span><h2>Mahsulotdan qanday foyda olishdi?</h2></div></div>
+  {% if reviews %}<div class="review-grid">{% for review in reviews %}<article class="review-card"><div class="review-stars" aria-label="{{ review.get_rating_display }} baho">{% for star in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</div><p>“{{ review.usage_note }}”</p><span>Buyurtma qilingan mahsulot · {{ review.created_at|date:"d.m.Y" }}</span></article>{% endfor %}</div>
+  {% else %}<div class="review-empty"><span class="review-empty-icon">✳</span><div><strong>Hozircha foydalanish tajribasi yo‘q</strong><p>Mahsulotni xarid qilib, yetkazib olgach, o‘z tajribangizni shu yerga qo‘shishingiz mumkin.</p></div></div>{% endif %}
+  {% if public_comments %}<div class="review-grid public-comment-grid">{% for comment in public_comments %}<article class="review-card"><div class="review-stars" aria-label="{{ comment.get_rating_display }} baho">{% for star in "12345" %}{% if forloop.counter <= comment.rating %}★{% else %}☆{% endif %}{% endfor %}</div><p>“{{ comment.comment }}”</p><span>{{ comment.name|default:'Mehmon' }} · {{ comment.created_at|date:"d.m.Y" }}</span></article>{% endfor %}</div>{% endif %}
+</section>
+<section class="container product-review-write" id="comment-write">
+  <div class="write-review-card">
+    <div class="section-heading"><div><span class="eyebrow">Sizning tajribangiz</span><h2>Mahsulot haqida izoh qoldiring</h2></div></div>
+    <form method="post" class="feedback-form">
+      {% csrf_token %}
+      <div class="form-field"><label for="{{ public_comment_form.name.id_for_label }}">{{ public_comment_form.name.label }}</label>{{ public_comment_form.name }}{% if public_comment_form.name.errors %}<div class="field-error">{{ public_comment_form.name.errors|join:', ' }}</div>{% endif %}</div>
+      <fieldset class="rating-field">
+        <legend>{{ public_comment_form.rating.label }}</legend>
+        <div class="star-rating-options">
+          {% for radio in public_comment_form.rating %}
+          <label class="rating-choice" title="{{ radio.choice_label }}">{{ radio.tag }}<span class="rating-star" aria-hidden="true">★</span><small>{{ forloop.counter }}</small></label>
+          {% endfor %}
+        </div>
+        {% if public_comment_form.rating.errors %}<div class="field-error">{{ public_comment_form.rating.errors|join:', ' }}</div>{% endif %}
+      </fieldset>
+      <div class="form-field"><label for="{{ public_comment_form.comment.id_for_label }}">{{ public_comment_form.comment.label }}</label>{{ public_comment_form.comment }}{% if public_comment_form.comment.errors %}<div class="field-error">{{ public_comment_form.comment.errors|join:', ' }}</div>{% endif %}</div>
+      <button class="button button-dark" type="submit">Izohni yuborish <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+<script>
+  document.querySelectorAll(".write-review-card").forEach((card) => {
+    const updateStars = () => {
+      const selected = card.querySelector(".rating-choice input:checked");
+      const value = selected ? Number(selected.value) : 0;
+      card.querySelectorAll(".rating-choice").forEach((choice) => {
+        const input = choice.querySelector("input");
+        choice.classList.toggle("is-selected", input && Number(input.value) <= value);
+      });
+    };
+    card.querySelectorAll(".rating-choice input").forEach((input) => input.addEventListener("change", updateStars));
+    updateStars();
+  });
+</script>
+{% endblock %}

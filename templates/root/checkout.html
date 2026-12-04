@@ -1,0 +1,304 @@
+{% extends 'root/base.html' %}
+{% load static %}
+{% block title %}Buyurtmani rasmiylashtirish — JMmarket{% endblock %}
+{% block head_extra %}
+<link id="leaflet-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
+{% endblock %}
+{% block content %}
+<section class="container page-intro"><span class="eyebrow">So‘nggi qadam</span><h1>Buyurtmani rasmiylashtirish</h1><p>{% if request.user.is_authenticated %}Saqlangan ma’lumotlaringiz avtomatik to‘ldirildi. Kerak bo‘lsa, ularni o‘zgartirishingiz mumkin.{% else %}Ma’lumotlaringizni kiriting, buyurtmani yuboring.{% endif %}</p></section>
+<section class="container checkout-layout">
+  <form class="checkout-form" method="post" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors|join:', ' }}</div>{% endif %}
+    {% for field in form %}
+      {% if field.is_hidden %}{{ field }}
+      {% elif field.name != 'payment_method' and field.name != 'branch' %}
+      <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="form-help">{{ field.help_text }}</small>{% endif %}{% if field.errors %}<div class="field-error">{{ field.errors|join:', ' }}</div>{% endif %}</div>
+      {% endif %}
+    {% endfor %}
+    <div class="delivery-map-section">
+      <div class="delivery-map-heading">
+        <div><h2>Uyga yetkazib berish joyi</h2><p>Manzilingizni qidirib xaritadan tanlang yoki xaritani bosib uy joylashuvini belgilang.</p></div>
+        <button class="map-location-button" id="locate-me" type="button">Joylashuvimni top</button>
+      </div>
+      <div class="map-search-row">
+        <label class="visually-hidden" for="map-address-search">Uy manzilini xaritadan qidirish</label>
+        <input id="map-address-search" type="search" placeholder="Manzilni qidiring: shahar, ko‘cha, uy" autocomplete="street-address">
+        <button class="map-location-button" id="search-map-address" type="button">Manzilni topish</button>
+      </div>
+      {% if branches %}
+      <fieldset class="branch-options">
+        <legend>JMmarket filiallari</legend>
+        <div class="branch-select-wrap">{{ form.branch }}</div>
+        <div class="branch-grid">
+          {% for branch in branches %}
+          <button class="branch-card" type="button" data-branch-id="{{ branch.pk }}" data-lat="{{ branch.latitude }}" data-lng="{{ branch.longitude }}">
+            <span class="branch-card-title">{{ branch.name }}</span>
+            <span>{{ branch.address }}</span>
+            {% if branch.phone %}<small>Tel: {{ branch.phone }}</small>{% endif %}
+            {% if branch.working_hours %}<small>Ish vaqti: {{ branch.working_hours }}</small>{% endif %}
+          </button>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endif %}
+      <div class="delivery-map-frame">
+        <div id="delivery-map" role="application" aria-label="Yetkazib berish joyini belgilash xaritasi"></div>
+        <button id="delivery-map-fallback" class="delivery-map-fallback" type="button" aria-label="Xaritada yetkazib berish joyini tanlang">
+          <img src="{% static 'root/world-map.svg' %}" alt="">
+          <span>Xaritada uy manzilingizni bosib belgilang</span>
+          <i id="delivery-map-fallback-pin" class="delivery-map-fallback-pin" hidden aria-hidden="true"></i>
+        </button>
+      </div>
+      <p class="map-coordinates" id="map-coordinates" aria-live="polite">Uy manzilingizni xaritadan tanlang. Tanlangan manzil yuqoridagi manzil maydoniga yoziladi.</p>
+      <noscript><p class="field-error">Xaritadan foydalanish uchun brauzeringizda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
+      <p class="map-attribution">Xarita ma’lumotlari © Esri, © OpenStreetMap</p>
+    </div>
+    <fieldset class="payment-options">
+      <legend>{{ form.payment_method.label }}</legend>
+      <div class="payment-grid">
+        {% for radio in form.payment_method %}
+        <label class="payment-card">
+          {{ radio.tag }}
+          <span class="payment-icon" aria-hidden="true">
+            {% if forloop.counter == 1 %}◉{% elif forloop.counter == 2 %}▰{% else %}↗{% endif %}
+          </span>
+          <span class="payment-card-text"><strong>{{ radio.choice_label }}</strong><small>{% if forloop.counter == 1 %}Yetkazganda qo‘lda to‘lash{% elif forloop.counter == 2 %}Kuryer terminali bilan to‘lash{% else %}Operator havola yuboradi{% endif %}</small></span>
+        </label>
+        {% endfor %}
+      </div>
+      {% if form.payment_method.help_text %}<small class="form-help">{{ form.payment_method.help_text }}</small>{% endif %}
+      {% if form.payment_method.errors %}<div class="field-error">{{ form.payment_method.errors|join:', ' }}</div>{% endif %}
+    </fieldset>
+    <p class="form-help payment-security-note">Xavfsiz to‘lov uchun karta raqamingizni bu sahifaga yozmang.</p>
+    <button class="button button-dark checkout-submit" type="submit">Buyurtmani yuborish <span aria-hidden="true">→</span></button>
+  </form>
+  <aside class="checkout-summary"><h2>Buyurtmangiz</h2>{% for row in cart_rows %}<div class="checkout-line"><span>{{ row.product.name }} <b>× {{ row.quantity }}</b></span><strong>{{ row.line_total|floatformat:0 }} so‘m</strong></div>{% endfor %}<div class="summary-row checkout-total"><span>Jami</span><strong>{{ cart_total|floatformat:0 }} so‘m</strong></div></aside>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';fallback.onload=()=>window.initDeliveryMap&&window.initDeliveryMap();document.head.appendChild(fallback);"></script>
+<script>
+  window.initDeliveryMap = () => {
+    const mapElement = document.getElementById("delivery-map");
+    const latitudeInput = document.getElementById("id_latitude");
+    const longitudeInput = document.getElementById("id_longitude");
+    const addressInput = document.getElementById("id_address");
+    const coordinates = document.getElementById("map-coordinates");
+    const locateButton = document.getElementById("locate-me");
+    const searchInput = document.getElementById("map-address-search");
+    const searchButton = document.getElementById("search-map-address");
+    const fallbackMap = document.getElementById("delivery-map-fallback");
+    const fallbackPin = document.getElementById("delivery-map-fallback-pin");
+    const branchSelect = document.getElementById("id_branch");
+    const branchCards = Array.from(document.querySelectorAll(".branch-card"));
+    if (!mapElement || !latitudeInput || !longitudeInput || !addressInput) {
+      return;
+    }
+    if (mapElement.dataset.initialized === "true") return;
+
+    const savedLatitude = Number.parseFloat(latitudeInput.value);
+    const savedLongitude = Number.parseFloat(longitudeInput.value);
+    const hasSavedPoint = Number.isFinite(savedLatitude) && Number.isFinite(savedLongitude);
+    let marker = null;
+    let addressWasEdited = false;
+    let lookupTimer = null;
+    let activeLookup = null;
+    let map = null;
+    const updateFallbackPin = (latitude, longitude) => {
+      if (!fallbackPin) return;
+      const x = ((longitude + 180) / 360) * 100;
+      const y = ((90 - latitude) / 180) * 100;
+      fallbackPin.style.left = `${x}%`;
+      fallbackPin.style.top = `${y}%`;
+      fallbackPin.hidden = false;
+    };
+    addressInput.addEventListener("input", () => {
+      addressWasEdited = true;
+    });
+
+    const lookupAddress = async (url, updateAddress) => {
+      if (lookupTimer) window.clearTimeout(lookupTimer);
+      if (activeLookup) activeLookup.abort();
+      activeLookup = new AbortController();
+      const signal = activeLookup.signal;
+      lookupTimer = window.setTimeout(async () => {
+        coordinates.textContent = "Manzil aniqlanmoqda...";
+        try {
+          const response = await fetch(url, {
+            signal,
+            headers: {Accept: "application/json"}
+          });
+          if (!response.ok) throw new Error(`Manzil xizmati: ${response.status}`);
+          const results = await response.json();
+          const result = Array.isArray(results) ? results[0] : results;
+          if (!result || !result.display_name) {
+            coordinates.textContent = "Bu joy uchun manzil topilmadi. Manzilni matn bilan kiriting.";
+            return;
+          }
+          if (updateAddress && !addressWasEdited) {
+            addressInput.value = result.display_name;
+          }
+          coordinates.textContent = `Tanlangan manzil: ${result.display_name}`;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          coordinates.textContent = "Manzil aniqlanmadi. Ko‘chani va uy raqamini manzil maydoniga yozing.";
+        }
+      }, 1100);
+    };
+
+    const selectPoint = (latitude, longitude) => {
+      latitudeInput.value = latitude.toFixed(6);
+      longitudeInput.value = longitude.toFixed(6);
+      coordinates.textContent = `Tanlangan nuqta: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+      updateFallbackPin(latitude, longitude);
+      if (map) {
+        map.setView([latitude, longitude], Math.max(map.getZoom(), 15));
+        if (marker) marker.setLatLng([latitude, longitude]);
+        else marker = L.marker([latitude, longitude]).addTo(map);
+      }
+      const reverseUrl = new URL("https://nominatim.openstreetmap.org/reverse");
+      reverseUrl.search = new URLSearchParams({
+        format: "jsonv2",
+        lat: latitude.toString(),
+        lon: longitude.toString(),
+        zoom: "18",
+        addressdetails: "1"
+      });
+      lookupAddress(reverseUrl, true);
+    };
+
+    if (hasSavedPoint) {
+      updateFallbackPin(savedLatitude, savedLongitude);
+      coordinates.textContent = `Saqlangan uy manzili: ${savedLatitude.toFixed(6)}, ${savedLongitude.toFixed(6)}`;
+    }
+
+    branchCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        branchCards.forEach((item) => item.classList.remove("is-selected"));
+        card.classList.add("is-selected");
+        if (branchSelect) branchSelect.value = card.dataset.branchId;
+        const latitude = Number.parseFloat(card.dataset.lat);
+        const longitude = Number.parseFloat(card.dataset.lng);
+        if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+          if (map) map.setView([latitude, longitude], 15);
+          selectPoint(latitude, longitude);
+        }
+      });
+    });
+
+    fallbackMap.addEventListener("click", (event) => {
+      const bounds = fallbackMap.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      const latitude = 90 - y * 180;
+      const longitude = x * 360 - 180;
+      selectPoint(latitude, longitude);
+    });
+
+    if (window.L) {
+      mapElement.dataset.initialized = "true";
+      map = L.map(mapElement).setView(
+        hasSavedPoint ? [savedLatitude, savedLongitude] : [41.3, 69.25],
+        hasSavedPoint ? 15 : 5
+      );
+      const tileOptions = {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS'
+      };
+      let activeLayer = L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        tileOptions
+      ).addTo(map);
+      const enableMapTiles = (layer) => {
+        layer.on("tileload", () => {
+          fallbackMap.hidden = true;
+        });
+      };
+      enableMapTiles(activeLayer);
+      if (hasSavedPoint) {
+        marker = L.marker([savedLatitude, savedLongitude]).addTo(map);
+      }
+      branchCards.forEach((card) => {
+        const latitude = Number.parseFloat(card.dataset.lat);
+        const longitude = Number.parseFloat(card.dataset.lng);
+        if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+          L.marker([latitude, longitude])
+            .addTo(map)
+            .bindPopup(card.querySelector(".branch-card-title")?.textContent || "JMmarket filiali");
+        }
+      });
+      map.on("click", (event) => selectPoint(event.latlng.lat, event.latlng.lng));
+    } else {
+      coordinates.textContent = "Onlayn xarita yuklanmadi. Zaxira xaritada nuqtani bosing yoki manzilni yozing.";
+    }
+
+    searchButton.addEventListener("click", async () => {
+      const query = searchInput.value.trim();
+      if (!query) {
+        coordinates.textContent = "Avval qidirish uchun manzilni yozing.";
+        searchInput.focus();
+        return;
+      }
+      const searchUrl = new URL("https://nominatim.openstreetmap.org/search");
+      searchUrl.search = new URLSearchParams({
+        format: "jsonv2",
+        q: query,
+        limit: "1",
+        addressdetails: "1"
+      });
+      if (lookupTimer) window.clearTimeout(lookupTimer);
+      if (activeLookup) activeLookup.abort();
+      activeLookup = new AbortController();
+      coordinates.textContent = "Manzil qidirilmoqda...";
+      try {
+        const response = await fetch(searchUrl, {
+          signal: activeLookup.signal,
+          headers: {Accept: "application/json"}
+        });
+        if (!response.ok) throw new Error(`Manzil xizmati: ${response.status}`);
+        const results = await response.json();
+        if (!results.length) {
+          coordinates.textContent = "Bu manzil topilmadi. Boshqa so‘zlar bilan qidiring yoki xaritani bosing.";
+          return;
+        }
+        const result = results[0];
+        const latitude = Number.parseFloat(result.lat);
+        const longitude = Number.parseFloat(result.lon);
+        if (map) map.setView([latitude, longitude], 17);
+        addressInput.value = result.display_name;
+        addressWasEdited = false;
+        latitudeInput.value = "";
+        longitudeInput.value = "";
+        selectPoint(latitude, longitude);
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        coordinates.textContent = "Manzil qidirilmadi. Internetni tekshiring yoki manzilni matn bilan kiriting.";
+      }
+    });
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        searchButton.click();
+      }
+    });
+
+    locateButton.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        coordinates.textContent = "Brauzeringiz joylashuvni aniqlashni qo‘llamaydi. Xaritani bosing.";
+        return;
+      }
+      coordinates.textContent = "Joylashuv aniqlanmoqda...";
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const {latitude, longitude} = position.coords;
+          if (map) map.setView([latitude, longitude], 16);
+          selectPoint(latitude, longitude);
+        },
+        () => {
+          coordinates.textContent = "Joylashuv olinmadi. Ruxsat bering yoki xaritadan nuqta tanlang.";
+        },
+        {enableHighAccuracy: true, timeout: 10000}
+      );
+    });
+  };
+  if (window.L) window.initDeliveryMap();
+</script>
+{% endblock %}

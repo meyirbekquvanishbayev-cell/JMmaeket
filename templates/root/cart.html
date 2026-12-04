@@ -1,0 +1,19 @@
+{% extends 'root/base.html' %}
+{% block title %}Savat — JMmarket{% endblock %}
+{% block content %}
+<section class="container page-intro"><span class="eyebrow">Xaridlaringiz</span><h1>Savat</h1><p>Buyurtma berishdan oldin mahsulotlar va miqdorini tekshiring.</p></section>
+<section class="container cart-layout">
+  {% if cart_rows %}
+  <div class="cart-items">
+    {% for row in cart_rows %}<article class="cart-item">
+      <a class="cart-thumb" href="{% url 'product_detail' row.product.pk %}">{% if row.product.display_image_url %}<img src="{{ row.product.display_image_url }}" alt="{{ row.product.name }}">{% else %}<span class="image-placeholder">JM</span>{% endif %}</a>
+      <div class="cart-item-info"><a class="product-category" href="{% url 'products' %}?category={{ row.product.category_id }}">{{ row.product.category.name }}</a><h2><a href="{% url 'product_detail' row.product.pk %}">{{ row.product.name }}</a></h2><span class="cart-unit-price">{% if row.product.has_discount %}<del>{{ row.product.price|floatformat:0 }}</del> {% endif %}{{ row.product.current_price|floatformat:0 }} so‘m / dona</span></div>
+      <form class="quantity-form" action="{% url 'cart_update' row.product.pk %}" method="post">{% csrf_token %}<label class="visually-hidden" for="quantity-{{ row.product.pk }}">{{ row.product.name }} miqdori</label><input id="quantity-{{ row.product.pk }}" type="number" name="quantity" min="1" max="{{ row.product.stock }}" value="{{ row.quantity }}"><button type="submit" class="update-link">Yangilash</button></form>
+      <strong class="cart-line-total">{{ row.line_total|floatformat:0 }} so‘m</strong>
+      <form action="{% url 'cart_remove' row.product.pk %}" method="post">{% csrf_token %}<button class="remove-button" type="submit" aria-label="{{ row.product.name }}ni savatdan o‘chirish">×</button></form>
+    </article>{% endfor %}
+  </div>
+  <aside class="cart-summary"><span class="eyebrow">Buyurtma summasi</span><div class="summary-row"><span>Mahsulotlar</span><strong>{{ cart_total|floatformat:0 }} so‘m</strong></div><p>Yetkazib berish narxi buyurtmani kelishish vaqtida aniqlanadi.</p><a class="button button-dark summary-button" href="{% url 'checkout' %}">Buyurtmani rasmiylashtirish <span aria-hidden="true">→</span></a><a class="continue-link" href="{% url 'products' %}">← Xaridni davom ettirish</a></aside>
+  {% else %}<div class="empty-state cart-empty"><span class="empty-icon">▣</span><h2>Savatingiz hozircha bo‘sh</h2><p>Mahsulotlarni ko‘rib chiqing va yoqqanlarini savatga qo‘shing.</p><a class="button button-dark" href="{% url 'products' %}">Mahsulotlarni ko‘rish</a></div>{% endif %}
+</section>
+{% endblock %}

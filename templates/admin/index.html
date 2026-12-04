@@ -1,0 +1,88 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="module" style="margin-bottom: 20px; padding: 18px;">
+  <h2>Do‘kon ko‘rsatkichlari</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;padding-top:12px;">
+    {% if can_view_products %}
+    <div><strong>Faol mahsulotlar:</strong> {{ product_count }}</div>
+    <div><strong>Tugagan mahsulotlar:</strong> {{ out_of_stock_count }}</div>
+    {% endif %}
+    {% if can_view_orders %}
+    <div><strong>Yangi buyurtmalar:</strong> {{ new_order_count }}</div>
+    <div><strong>Bugungi tasdiqlangan tushum:</strong> {{ today_revenue|floatformat:0 }} so‘m</div>
+    <div><strong>Oxirgi 30 kun tasdiqlangan tushum:</strong> {{ month_revenue|floatformat:0 }} so‘m</div>
+    {% endif %}
+  </div>
+  {% if can_view_orders %}
+  <p style="margin:16px 0 0;"><a href="{{ sales_report_url }}">Sana bo‘yicha sotuv hisobotini ochish →</a></p>
+  {% endif %}
+</div>
+
+{% if can_view_products %}
+<div class="module" style="margin-bottom: 20px; padding: 18px;">
+  <h2>Mahsulot qoldiqlari</h2>
+  <p style="margin:6px 0 12px;"><a href="{{ stock_history_url }}">Barcha kirim va chiqim jurnalini ochish →</a></p>
+  {% if inventory_products %}
+  <table style="width:100%;margin-top:12px;">
+    <thead><tr><th style="text-align:left;">Rasm</th><th style="text-align:left;">Mahsulot</th><th style="text-align:left;">Kategoriya</th><th style="text-align:right;">Jami qoldiq</th></tr></thead>
+    <tbody>
+    {% for product in inventory_products %}
+      <tr>
+        <td>
+          {% if product.display_image_url %}
+          <img src="{{ product.display_image_url }}" alt="{{ product.name }}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #e1cfbb;">
+          {% else %}<span style="display:inline-grid;width:48px;height:48px;place-items:center;border-radius:8px;background:#f5d7b5;color:#8f431c;font-weight:800;">{{ product.name|first|upper }}</span>{% endif %}
+        </td>
+        <td><a href="{% url 'admin:root_product_change' product.pk %}">{{ product.name }}</a></td>
+        <td>{{ product.category.name }}</td>
+        <td style="text-align:right;">{% if product.stock == 0 %}<strong style="color:#c62f25;">0 — Tugagan</strong>{% else %}<strong>{{ product.stock }} dona</strong>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Hozircha faol mahsulot yo‘q.</p>
+  {% endif %}
+</div>
+
+<div class="module" style="margin-bottom: 20px; padding: 18px;">
+  <h2>Omborda kam qolgan mahsulotlar</h2>
+  {% if low_stock_products %}
+    <table style="width:100%;margin-top:12px;">
+      <thead><tr><th style="text-align:left;">Mahsulot</th><th style="text-align:left;">Kategoriya</th><th style="text-align:right;">Qoldiq</th></tr></thead>
+      <tbody>
+      {% for product in low_stock_products %}
+        <tr>
+          <td><a href="{% url 'admin:root_product_change' product.pk %}">{{ product.name }}</a></td>
+          <td>{{ product.category.name }}</td>
+          <td style="text-align:right;">{% if product.stock == 0 %}<strong style="color:#ba2121;">Tugagan</strong>{% else %}<strong style="color:#a66b00;">{{ product.stock }} dona</strong>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Hozircha kam qolgan mahsulot yo‘q.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% if app_list %}
+  {% for app in app_list %}
+  <div class="module">
+    <table>
+      <caption><a href="{{ app.app_url }}" class="section">{{ app.name }}</a></caption>
+      {% for model in app.models %}
+      <tr class="model-{{ model.object_name|lower }}">
+        <th scope="row"><a href="{{ model.admin_url }}">{{ model.name }}</a></th>
+        <td>{% if model.add_url %}<a href="{{ model.add_url }}" class="addlink">{% translate "Add" %}</a>{% endif %}</td>
+        <td>{% if model.admin_url %}<a href="{{ model.admin_url }}" class="changelink">{% translate "View" %}</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endfor %}
+{% else %}
+  <p>{% translate "You don’t have permission to view or edit anything." %}</p>
+{% endif %}
+{% endblock %}

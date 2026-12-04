@@ -1,0 +1,19 @@
+{% extends 'root/base.html' %}
+{% block title %}Mahsulotlar — JMmarket{% endblock %}
+{% block content %}
+<section class="container page-intro"><span class="eyebrow">JMmarket katalogi</span><h1>Mahsulotlar</h1><p>O‘zingizga kerakli mahsulotni tanlang.</p></section>
+<section class="container catalog-layout">
+  <form class="filter-panel" method="get" action="{% url 'products' %}">
+    <h2>Qidiruv va saralash</h2>
+    <label class="field-label" for="catalog-search">Mahsulot nomi</label><input id="catalog-search" type="search" name="q" value="{{ query }}" placeholder="Masalan, sumka">
+    <label class="field-label" for="category-filter">Kategoriya</label><select id="category-filter" name="category"><option value="">Barcha kategoriyalar</option>{% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select>
+    <label class="field-label" for="sort-filter">Saralash</label><select id="sort-filter" name="sort"><option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Yangilari avval</option><option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Narxi: arzondan qimmatga</option><option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Narxi: qimmatdan arzonga</option></select>
+    <button class="button button-dark filter-submit" type="submit">Natijalarni ko‘rish</button>
+    <a class="clear-filters" href="{% url 'products' %}">Filtrlarni tozalash</a>
+  </form>
+  <div class="catalog-results"><div class="results-heading"><p>{% if query %}“{{ query }}” bo‘yicha natijalar{% else %}Barcha mahsulotlar{% endif %}</p><span>{{ products|length }} ta mahsulot</span></div>
+    {% if products %}<div class="product-grid">{% for product in products %}{% include 'root/_product_card.html' %}{% endfor %}</div>
+    {% else %}<div class="empty-state compact-empty"><span class="empty-icon">⌕</span><h3>Mahsulot topilmadi</h3><p>Boshqa so‘z yoki kategoriya bilan qidirib ko‘ring.</p><a class="text-link" href="{% url 'products' %}">Filtrlarni tozalash →</a></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

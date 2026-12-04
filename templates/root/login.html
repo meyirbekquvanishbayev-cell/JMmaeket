@@ -1,0 +1,18 @@
+{% extends 'root/base.html' %}
+{% block title %}Kirish — JMmarket{% endblock %}
+{% block content %}
+<section class="container auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">JMmarket hisobingiz</span>
+    <h1>Qaytganingizdan xursandmiz</h1>
+    <p class="auth-intro">Kirish orqali avvalgi buyurtmalaringizni ko‘rishingiz mumkin.</p>
+    <form method="post" class="auth-form">{% csrf_token %}
+      {% if form.non_field_errors %}<div class="auth-error">{{ form.non_field_errors|join:', ' }}</div>{% endif %}
+      {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="field-error">{{ field.errors|join:', ' }}</div>{% endif %}</div>{% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button button-dark auth-submit" type="submit">Kirish <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Hisobingiz yo‘qmi? <a href="{% url 'register' %}">Ro‘yxatdan o‘ting</a></p>
+  </div>
+</section>
+{% endblock %}

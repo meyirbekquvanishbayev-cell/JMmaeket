@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#f6f3ec"/><ellipse cx="512" cy="808" rx="400" ry="88" fill="#e4dfd2"/>
+<rect x="270" y="350" width="484" height="410" rx="60" fill="#c3ad8e" stroke="#4a544d" stroke-width="6"/><path d="M300 350 C420 250 604 250 724 350" fill="none" stroke="#4a544d" stroke-width="18"/><rect x="330" y="430" width="364" height="250" rx="24" fill="#d1bfa4" stroke="#4a544d" stroke-width="4"/>
+<text x="512" y="890" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="700" fill="#3a483f">Yelkama sumka</text>
+</svg>

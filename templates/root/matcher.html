@@ -1,0 +1,22 @@
+{% extends 'root/base.html' %}
+{% block title %}Menga mosini top — JMmarket{% endblock %}
+{% block content %}
+<section class="container page-intro matcher-intro"><span class="eyebrow">JMmarket tanlov yordamchisi</span><h1>Menga mosini top</h1><p>Keragingizni, byudjetingizni va siz uchun muhim jihatni ayting. Mos variantlarni ko‘rsatamiz.</p></section>
+<section class="container matcher-layout">
+  <form class="matcher-form" method="post">{% csrf_token %}
+    <div class="matcher-form-heading"><span class="matcher-step">01</span><div><strong>Qisqacha ayting</strong><p>Masalan: maktab, sayohat yoki sovg‘a.</p></div></div>
+    {% for field in form %}<div class="form-field matcher-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% if field.errors %}<div class="field-error">{{ field.errors|join:', ' }}</div>{% endif %}</div>{% endfor %}
+    {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors|join:', ' }}</div>{% endif %}
+    <button class="button button-dark matcher-submit" type="submit">Mos mahsulotlarni topish <span aria-hidden="true">→</span></button>
+    <p class="matcher-note">Tavsiyalar faqat omborda bor va belgilagan byudjetingizga mos mahsulotlardan tanlanadi.</p>
+  </form>
+  <div class="matcher-aside"><span class="matcher-aside-icon">✳</span><span class="eyebrow">Qanday ishlaydi?</span><h2>Tanlov qilishga yordam</h2><p>Mahsulotlarni ehtiyojingiz va byudjetingizga qarab, do‘kon kiritgan foydalanish ma’lumoti, kategoriya va narx asosida solishtiramiz.</p><div class="matcher-mini-list"><span><b>1</b> Ehtiyojingizni yozing</span><span><b>2</b> Byudjetni belgilang</span><span><b>3</b> Mos variantni tanlang</span></div></div>
+</section>
+{% if request.method == 'POST' and form.is_valid %}
+<section class="container matcher-results">
+  <div class="section-heading"><div><span class="eyebrow">{{ matched_purpose }} · {{ form.cleaned_data.budget|floatformat:0 }} so‘mgacha</span><h2>Sizga mos variantlar</h2></div></div>
+  {% if recommendations %}<div class="matcher-grid">{% for recommendation in recommendations %}<article class="match-card {% if recommendation.is_primary %}match-primary{% endif %}"><div class="match-card-heading"><span>{% if recommendation.is_primary %}Siz uchun tanlangan{% else %}Boshqa tanlov{% endif %}</span><strong>{{ recommendation.title }}</strong></div>{% include 'root/_product_card.html' with product=recommendation.product %}<p class="match-reason">{{ recommendation.reason }}</p></article>{% endfor %}</div>
+  {% else %}<div class="empty-state"><span class="empty-icon">⌕</span><h3>Hozircha mos mahsulot topilmadi</h3><p>Qidiruv so‘zini yoki byudjetni o‘zgartirib ko‘ring. Mahsulotning “qanday holatda kerak” ma’lumoti admin panelda kiritilgan bo‘lishi kerak.</p><a class="button button-dark" href="{% url 'products' %}">Katalogni ko‘rish</a></div>{% endif %}
+</section>
+{% endif %}
+{% endblock %}
