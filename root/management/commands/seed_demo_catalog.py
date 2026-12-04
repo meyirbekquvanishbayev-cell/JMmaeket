@@ -380,8 +380,22 @@ class Command(BaseCommand):
                         make_product_svg(product_data["name"], category_data["category"]),
                         encoding="utf-8",
                     )
-                if not product.uploaded_image:
-                    product.image_url = f"/static/root/products/named/{image_slug}.svg"
+                if not product.uploaded_image and not product.image_url:
+                    real_image = (
+                        Path(settings.BASE_DIR)
+                        / "root"
+                        / "static"
+                        / "root"
+                        / "products"
+                        / "real"
+                        / f"real-{product.pk:03d}.jpg"
+                    )
+                    if real_image.is_file():
+                        product.image_url = (
+                            f"/static/root/products/real/real-{product.pk:03d}.jpg"
+                        )
+                    else:
+                        product.image_url = f"/static/root/products/named/{image_slug}.svg"
                     product.save(update_fields=["image_url"])
 
         self.stdout.write(self.style.SUCCESS(

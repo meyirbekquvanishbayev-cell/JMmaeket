@@ -59,7 +59,10 @@ class AdminFeaturesTests(TestCase):
         for product in products:
             if product.uploaded_image or product.name == "Sinov mahsuloti":
                 continue
-            self.assertTrue(product.image_url.startswith("/static/root/products/named/"))
+            self.assertTrue(product.image_url)
+            if product.image_url.startswith("/static/root/"):
+                static_path = Path("root/static") / product.image_url.removeprefix("/static/")
+                self.assertTrue(static_path.is_file(), f"Missing image: {static_path}")
 
     def test_registration_page_is_clear_and_enforces_a_strong_password(self):
         self.client.logout()
