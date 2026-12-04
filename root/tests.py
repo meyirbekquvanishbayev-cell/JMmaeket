@@ -50,6 +50,29 @@ class AdminFeaturesTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "root/style.css")
 
+    def test_registered_customers_are_listed_in_admin(self):
+        user = get_user_model().objects.create_user(
+            username="registered-mijoz",
+            email="registered@example.com",
+            password="StrongPass8",
+        )
+        CustomerProfile.objects.create(
+            user=user,
+            customer_name="Ro‘yxatdan o‘tgan Ali",
+            phone="+998901112233",
+            email="registered@example.com",
+            address="Toshkent",
+        )
+        dashboard = self.client.get(reverse("admin:index"))
+        self.assertContains(dashboard, "registered-mijoz")
+        self.assertContains(dashboard, "Ro‘yxatdan o‘tgan Ali")
+
+        changelist = self.client.get(reverse("admin:auth_user_changelist"))
+        self.assertEqual(changelist.status_code, 200)
+        self.assertContains(changelist, "registered-mijoz")
+        self.assertContains(changelist, "registered@example.com")
+        self.assertContains(changelist, "+998901112233")
+
     def test_catalog_product_images_match_name_label_assets(self):
         from django.core.management import call_command
 
@@ -99,6 +122,7 @@ class AdminFeaturesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Do‘kon ko‘rsatkichlari")
+        self.assertContains(response, "Ro‘yxatdan o‘tgan mijozlar")
         self.assertContains(response, "Mahsulot qoldiqlari")
         self.assertContains(response, "Barcha kirim va chiqim jurnalini ochish")
         self.assertContains(response, "Sinov mahsuloti")

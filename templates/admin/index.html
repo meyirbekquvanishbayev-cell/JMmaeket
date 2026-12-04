@@ -5,6 +5,7 @@
 <div class="module" style="margin-bottom: 20px; padding: 18px;">
   <h2>Do‘kon ko‘rsatkichlari</h2>
   <div style="display:flex;flex-wrap:wrap;gap:24px;padding-top:12px;">
+    <div><strong>Ro‘yxatdan o‘tgan mijozlar:</strong> {{ registered_customer_count }}</div>
     {% if can_view_products %}
     <div><strong>Faol mahsulotlar:</strong> {{ product_count }}</div>
     <div><strong>Tugagan mahsulotlar:</strong> {{ out_of_stock_count }}</div>
@@ -17,6 +18,30 @@
   </div>
   {% if can_view_orders %}
   <p style="margin:16px 0 0;"><a href="{{ sales_report_url }}">Sana bo‘yicha sotuv hisobotini ochish →</a></p>
+  {% endif %}
+</div>
+
+<div class="module" style="margin-bottom: 20px; padding: 18px;">
+  <h2>Ro‘yxatdan o‘tgan mijozlar</h2>
+  <p style="margin:6px 0 12px;"><a href="{{ registered_customers_url }}">Barcha mijozlar ro‘yxatini ochish →</a></p>
+  {% if registered_customers %}
+  <table style="width:100%;margin-top:12px;">
+    <thead><tr><th style="text-align:left;">Username</th><th style="text-align:left;">Ism-familiya</th><th style="text-align:left;">Email</th><th style="text-align:left;">Telefon</th><th style="text-align:left;">Manzil</th><th style="text-align:right;">Buyurtmalar</th></tr></thead>
+    <tbody>
+    {% for customer in registered_customers %}
+      <tr>
+        <td><a href="{% url 'admin:auth_user_change' customer.pk %}">{{ customer.username }}</a></td>
+        <td>{% if customer.customer_profile.customer_name %}{{ customer.customer_profile.customer_name }}{% else %}Ko‘rsatilmagan{% endif %}</td>
+        <td>{% if customer.email %}{{ customer.email }}{% else %}Kiritilmagan{% endif %}</td>
+        <td>{% if customer.customer_profile.phone %}{{ customer.customer_profile.phone }}{% else %}Kiritilmagan{% endif %}</td>
+        <td>{% if customer.customer_profile.address %}{{ customer.customer_profile.address|truncatechars:45 }}{% else %}Kiritilmagan{% endif %}</td>
+        <td style="text-align:right;"><strong>{{ customer.registered_order_count }} ta</strong></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Hozircha ro‘yxatdan o‘tgan mijoz yo‘q.</p>
   {% endif %}
 </div>
 

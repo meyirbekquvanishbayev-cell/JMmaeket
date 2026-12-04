@@ -62,6 +62,17 @@ class JMmarketAdminSite(admin.AdminSite):
         context = {
             "product_count": Product.objects.filter(is_active=True).count() if can_view_products else None,
             "new_order_count": Order.objects.filter(status=Order.Status.NEW).count() if can_view_orders else None,
+            "registered_customer_count": User.objects.filter(
+                is_staff=False,
+                is_superuser=False,
+            ).count(),
+            "registered_customers": User.objects.filter(
+                is_staff=False,
+                is_superuser=False,
+            ).select_related("customer_profile").annotate(
+                registered_order_count=Count("orders", distinct=True)
+            ).order_by("-date_joined")[:10],
+            "registered_customers_url": reverse("admin:auth_user_changelist"),
             "low_stock_products": Product.objects.filter(
                 is_active=True, stock__lte=LOW_STOCK_THRESHOLD
             ).select_related("category").order_by("stock", "name")[:10] if can_view_products else [],
@@ -175,8 +186,62 @@ class JMmarketAdminSite(admin.AdminSite):
 
 
 admin_site = JMmarketAdminSite(name="admin")
-admin_site.register(User, UserAdmin)
 admin_site.register(Group, GroupAdmin)
+
+
+class JMmarketUserAdmin(UserAdmin):
+    list_display = (
+        "username",
+        "customer_name",
+        "email",
+        "customer_phone",
+        "customer_address",
+        "order_count",
+        "is_active",
+        "date_joined",
+        "last_login",
+    )
+    list_filter = ("is_active", "is_staff", "date_joined", "last_login")
+    search_fields = (
+        "username",
+        "email",
+        "first_name",
+        "last_name",
+        "customer_profile__customer_name",
+        "customer_profile__phone",
+    )
+    list_select_related = ("customer_profile",)
+    ordering = ("-date_joined",)
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).annotate(
+            _order_count=Count("orders", distinct=True)
+        )
+
+    @admin.display(description="Ism-familiya")
+    def customer_name(self, obj):
+        profile = getattr(obj, "customer_profile", None)
+        if profile:
+            return profile.customer_name
+        full_name = obj.get_full_name().strip()
+        return full_name or "Ko‘rsatilmagan"
+
+    @admin.display(description="Telefon")
+    def customer_phone(self, obj):
+        profile = getattr(obj, "customer_profile", None)
+        return profile.phone if profile and profile.phone else "Kiritilmagan"
+
+    @admin.display(description="Buyurtmalar", ordering="_order_count")
+    def order_count(self, obj):
+        return obj._order_count
+
+    @admin.display(description="Manzil")
+    def customer_address(self, obj):
+        profile = getattr(obj, "customer_profile", None)
+        return profile.address if profile and profile.address else "Kiritilmagan"
+
+
+admin_site.register(User, JMmarketUserAdmin)
 
 
 @admin.register(Branch, site=admin_site)
