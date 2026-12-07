@@ -50,11 +50,12 @@ class AdminFeaturesTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "root/style.css")
 
-    def test_guest_store_header_has_no_login_or_registration_buttons(self):
+    def test_guest_store_header_has_registration_button_but_no_login_button(self):
         self.client.logout()
         response = self.client.get(reverse("home"))
         self.assertNotContains(response, ">Kirish<")
-        self.assertNotContains(response, "Ro‘yxatdan o‘tish")
+        self.assertContains(response, "Xush kelibsiz")
+        self.assertContains(response, "Ro‘yxatdan o‘tish")
 
     def test_logout_keeps_store_navigation_visible(self):
         user = get_user_model().objects.create_user(
@@ -68,6 +69,7 @@ class AdminFeaturesTests(TestCase):
         self.assertContains(response, "Mahsulotlar")
         self.assertContains(response, "Savat")
         self.assertContains(response, "Xush kelibsiz")
+        self.assertContains(response, "Ro‘yxatdan o‘tish")
         self.assertNotContains(response, "Mening profilim")
 
     def test_only_superuser_can_open_admin_panel(self):
