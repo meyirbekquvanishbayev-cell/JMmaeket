@@ -35,37 +35,6 @@ class Category(models.Model):
         return self.name
 
 
-class Branch(models.Model):
-    name = models.CharField(max_length=120, verbose_name="Filial nomi")
-    address = models.CharField(max_length=255, verbose_name="Manzil")
-    phone = models.CharField(max_length=30, blank=True, verbose_name="Telefon raqami")
-    latitude = models.DecimalField(
-        max_digits=9,
-        decimal_places=6,
-        verbose_name="Kenglik",
-    )
-    longitude = models.DecimalField(
-        max_digits=9,
-        decimal_places=6,
-        verbose_name="Uzunlik",
-    )
-    working_hours = models.CharField(
-        max_length=120,
-        blank=True,
-        verbose_name="Ish vaqti",
-    )
-    is_active = models.BooleanField(default=True, verbose_name="Faol")
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ["name"]
-        verbose_name = "Filial"
-        verbose_name_plural = "Filiallar"
-
-    def __str__(self):
-        return self.name
-
-
 class CustomerProfile(models.Model):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -333,14 +302,6 @@ class Order(models.Model):
     customer_name = models.CharField(max_length=120, verbose_name="Mijoz ismi")
     phone = models.CharField(max_length=30, verbose_name="Telefon raqami")
     address = models.TextField(verbose_name="Yetkazib berish manzili")
-    branch = models.ForeignKey(
-        "Branch",
-        on_delete=models.SET_NULL,
-        related_name="orders",
-        null=True,
-        blank=True,
-        verbose_name="Tanlangan filial",
-    )
     latitude = models.DecimalField(
         max_digits=9,
         decimal_places=6,

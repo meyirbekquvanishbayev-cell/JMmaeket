@@ -19,7 +19,6 @@ from django.utils import timezone
 from django.utils.html import format_html
 
 from .models import (
-    Branch,
     Category,
     CustomerProfile,
     Order,
@@ -243,35 +242,6 @@ class JMmarketUserAdmin(UserAdmin):
 
 
 admin_site.register(User, JMmarketUserAdmin)
-
-
-@admin.register(Branch, site=admin_site)
-class BranchAdmin(admin.ModelAdmin):
-    list_display = ("name", "address", "phone", "working_hours", "is_active", "map_link")
-    list_filter = ("is_active",)
-    search_fields = ("name", "address", "phone")
-    fieldsets = (
-        ("Filial haqida", {
-            "fields": ("name", "address", "phone", "working_hours", "is_active"),
-        }),
-        ("Xarita koordinatalari", {
-            "fields": ("latitude", "longitude", "map_link"),
-            "description": "Kenglik va uzunlikni xaritadagi nuqtadan olishingiz mumkin.",
-        }),
-    )
-    readonly_fields = ("map_link",)
-
-    @admin.display(description="Xarita")
-    def map_link(self, obj):
-        if obj.pk is None:
-            return "Saqlangach xarita havolasi chiqadi"
-        return format_html(
-            '<a href="https://www.openstreetmap.org/?mlat={}&mlon={}#map=16/{}/{}" target="_blank" rel="noopener noreferrer">Xaritada ochish</a>',
-            obj.latitude,
-            obj.longitude,
-            obj.latitude,
-            obj.longitude,
-        )
 
 
 @admin.register(Category, site=admin_site)
@@ -540,7 +510,6 @@ class OrderAdmin(admin.ModelAdmin):
                 "customer_name",
                 "phone",
                 "address",
-                "branch",
                 ("latitude", "longitude"),
                 "map_link",
                 "user",

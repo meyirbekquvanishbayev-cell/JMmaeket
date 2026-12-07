@@ -7,7 +7,6 @@ from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.validators import MinValueValidator
 
 from .models import (
-    Branch,
     Category,
     Order,
     Product,
@@ -197,13 +196,6 @@ class ProductReviewForm(forms.ModelForm):
 
 
 class CheckoutForm(forms.ModelForm):
-    branch = forms.ModelChoiceField(
-        queryset=Branch.objects.filter(is_active=True),
-        required=False,
-        label="Qaysi filialdan qabul qilish",
-        empty_label="Filialni tanlamayman",
-        help_text="Jismoniy olib ketish yoki filialdan yetkazish uchun filialni tanlashingiz mumkin.",
-    )
     latitude = forms.DecimalField(
         required=False,
         max_digits=9,
@@ -227,7 +219,6 @@ class CheckoutForm(forms.ModelForm):
             "customer_name",
             "phone",
             "address",
-            "branch",
             "latitude",
             "longitude",
             "payment_method",

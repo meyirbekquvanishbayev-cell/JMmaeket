@@ -11,7 +11,7 @@
     {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors|join:', ' }}</div>{% endif %}
     {% for field in form %}
       {% if field.is_hidden %}{{ field }}
-      {% elif field.name != 'payment_method' and field.name != 'branch' %}
+      {% elif field.name != 'payment_method' %}
       <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="form-help">{{ field.help_text }}</small>{% endif %}{% if field.errors %}<div class="field-error">{{ field.errors|join:', ' }}</div>{% endif %}</div>
       {% endif %}
     {% endfor %}
@@ -25,22 +25,6 @@
         <input id="map-address-search" type="search" placeholder="Manzilni qidiring: shahar, ko‘cha, uy" autocomplete="street-address">
         <button class="map-location-button" id="search-map-address" type="button">Manzilni topish</button>
       </div>
-      {% if branches %}
-      <fieldset class="branch-options">
-        <legend>JMmarket filiallari</legend>
-        <div class="branch-select-wrap">{{ form.branch }}</div>
-        <div class="branch-grid">
-          {% for branch in branches %}
-          <button class="branch-card" type="button" data-branch-id="{{ branch.pk }}" data-lat="{{ branch.latitude }}" data-lng="{{ branch.longitude }}">
-            <span class="branch-card-title">{{ branch.name }}</span>
-            <span>{{ branch.address }}</span>
-            {% if branch.phone %}<small>Tel: {{ branch.phone }}</small>{% endif %}
-            {% if branch.working_hours %}<small>Ish vaqti: {{ branch.working_hours }}</small>{% endif %}
-          </button>
-          {% endfor %}
-        </div>
-      </fieldset>
-      {% endif %}
       <div class="delivery-map-frame">
         <div id="delivery-map" role="application" aria-label="Yetkazib berish joyini belgilash xaritasi"></div>
         <button id="delivery-map-fallback" class="delivery-map-fallback" type="button" aria-label="Xaritada yetkazib berish joyini tanlang">
@@ -87,8 +71,6 @@
     const searchButton = document.getElementById("search-map-address");
     const fallbackMap = document.getElementById("delivery-map-fallback");
     const fallbackPin = document.getElementById("delivery-map-fallback-pin");
-    const branchSelect = document.getElementById("id_branch");
-    const branchCards = Array.from(document.querySelectorAll(".branch-card"));
     if (!mapElement || !latitudeInput || !longitudeInput || !addressInput) {
       return;
     }
@@ -170,19 +152,6 @@
       coordinates.textContent = `Saqlangan uy manzili: ${savedLatitude.toFixed(6)}, ${savedLongitude.toFixed(6)}`;
     }
 
-    branchCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        branchCards.forEach((item) => item.classList.remove("is-selected"));
-        card.classList.add("is-selected");
-        if (branchSelect) branchSelect.value = card.dataset.branchId;
-        const latitude = Number.parseFloat(card.dataset.lat);
-        const longitude = Number.parseFloat(card.dataset.lng);
-        if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
-          if (map) map.setView([latitude, longitude], 15);
-          selectPoint(latitude, longitude);
-        }
-      });
-    });
 
     fallbackMap.addEventListener("click", (event) => {
       const bounds = fallbackMap.getBoundingClientRect();
@@ -216,15 +185,6 @@
       if (hasSavedPoint) {
         marker = L.marker([savedLatitude, savedLongitude]).addTo(map);
       }
-      branchCards.forEach((card) => {
-        const latitude = Number.parseFloat(card.dataset.lat);
-        const longitude = Number.parseFloat(card.dataset.lng);
-        if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
-          L.marker([latitude, longitude])
-            .addTo(map)
-            .bindPopup(card.querySelector(".branch-card-title")?.textContent || "JMmarket filiali");
-        }
-      });
       map.on("click", (event) => selectPoint(event.latlng.lat, event.latlng.lng));
     } else {
       coordinates.textContent = "Onlayn xarita yuklanmadi. Zaxira xaritada nuqtani bosing yoki manzilni yozing.";

@@ -19,7 +19,6 @@ from .forms import (
 )
 from .models import (
     Category,
-    Branch,
     CustomerProfile,
     Order,
     OrderItem,
@@ -358,7 +357,6 @@ def checkout(request):
         "form": form,
         "cart_rows": cart_rows,
         "cart_total": cart_total,
-        "branches": Branch.objects.filter(is_active=True),
     })
 
 

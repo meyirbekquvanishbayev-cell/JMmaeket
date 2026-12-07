@@ -11,7 +11,6 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .models import (
-    Branch,
     Category,
     CustomerProfile,
     Order,
@@ -128,43 +127,6 @@ class AdminFeaturesTests(TestCase):
         self.assertContains(response, "Barcha kirim va chiqim jurnalini ochish")
         self.assertContains(response, "Sinov mahsuloti")
         self.assertContains(response, "sotuv hisobotini")
-
-    def test_admin_can_manage_branches_and_checkout_shows_them(self):
-        branch = Branch.objects.create(
-            name="JMmarket Test Filial",
-            address="Toshkent, Test ko‘chasi",
-            phone="+998901112233",
-            latitude="41.300000",
-            longitude="69.250000",
-            working_hours="09:00–20:00",
-            is_active=True,
-        )
-        add_page = self.client.get(reverse("admin:root_branch_add"))
-        self.assertEqual(add_page.status_code, 200)
-        self.assertContains(add_page, 'name="name"')
-        self.assertContains(add_page, 'name="latitude"')
-
-        session = self.client.session
-        session["cart"] = {str(self.product.pk): 1}
-        session.save()
-        checkout = self.client.get(reverse("checkout"))
-        self.assertContains(checkout, "JMmarket filiallari")
-        self.assertContains(checkout, "JMmarket Test Filial")
-        self.assertContains(checkout, 'name="branch"')
-        self.assertContains(checkout, "server.arcgisonline.com")
-
-        response = self.client.post(reverse("checkout"), {
-            "customer_name": "Filial mijoz",
-            "phone": "+998901234567",
-            "address": "Toshkent",
-            "branch": str(branch.pk),
-            "payment_method": Order.PaymentMethod.CASH,
-            "latitude": "",
-            "longitude": "",
-        })
-        self.assertEqual(response.status_code, 302)
-        order = Order.objects.get(customer_name="Filial mijoz")
-        self.assertEqual(order.branch, branch)
 
         product_page = self.client.get(reverse("admin:root_product_changelist"))
         self.assertContains(product_page, "Rasm")

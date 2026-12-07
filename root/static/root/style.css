@@ -149,16 +149,6 @@ h1,h2,h3,p{margin-top:0}
 .payment-card-text strong{font-size:10px;line-height:1.35;color:#18130f}
 .payment-card-text small{color:#81705f;font-size:9px;line-height:1.45}
 .payment-security-note{margin:9px 0 0!important}
-.branch-options{margin:0 0 12px;padding:0;border:0}
-.branch-options legend{margin-bottom:8px;font-size:12px;font-weight:800;color:#18130f}
-.branch-select-wrap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-.branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.branch-card{min-height:72px;text-align:left;padding:10px 11px;border:1px solid #dfc7a9;border-radius:10px;background:#fffaf4;color:#5f5145;cursor:pointer}
-.branch-card:hover,.branch-card.is-selected{border-color:#d66a1f;background:#fae3c9}
-.branch-card span,.branch-card small{display:block}
-.branch-card-title{margin-bottom:3px;color:#18130f;font-size:11px;font-weight:800}
-.branch-card>span:not(.branch-card-title){font-size:9px;line-height:1.4}
-.branch-card small{margin-top:3px;color:#81705f;font-size:8px}
 .map-location-button{flex:none;padding:9px 12px;border:1px solid #dfe6d9;border-radius:8px;background:#f6f8f3;color:#52654a;font-size:11px;font-weight:700;cursor:pointer}
 .map-search-row{display:flex;gap:9px;margin-bottom:10px}
 .map-search-row input{flex:1;min-width:0;min-height:40px;padding:9px 12px;border:1px solid #e2e7df;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:12px}
@@ -797,4 +787,3 @@ body{
   color:#6c3cf0;
   font-weight:800;
 }
-@media(max-width:650px){.branch-grid{grid-template-columns:1fr}}
