@@ -121,12 +121,10 @@ class AdminFeaturesTests(TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, "Yaxshi parol shartlari")
         self.assertContains(page, "Ko‘rsatish")
-        self.assertContains(page, 'name="email"')
         self.assertContains(page, 'name="phone"')
 
         weak_response = self.client.post(reverse("register"), {
             "username": "new-weak-user",
-            "email": "weak@example.com",
             "phone": "+998901234567",
             "password1": "12345678",
             "password2": "12345678",
@@ -135,14 +133,13 @@ class AdminFeaturesTests(TestCase):
 
         strong_response = self.client.post(reverse("register"), {
             "username": "mijoz2026",
-            "email": "mijoz2026@example.com",
             "phone": "+998901234567",
             "password1": "StrongUser8",
             "password2": "StrongUser8",
         })
         self.assertEqual(strong_response.status_code, 302)
         user = get_user_model().objects.get(username="mijoz2026")
-        self.assertEqual(user.email, "mijoz2026@example.com")
+        self.assertEqual(user.email, "")
         self.assertEqual(user.customer_profile.phone, "+998901234567")
         self.assertFalse(user.is_staff)
         self.assertFalse(user.is_superuser)

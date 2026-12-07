@@ -17,13 +17,6 @@ from .models import (
 
 
 class RegistrationForm(UserCreationForm):
-    email = forms.EmailField(
-        label="Email",
-        widget=forms.EmailInput(attrs={
-            "placeholder": "Masalan: name@gmail.com",
-            "autocomplete": "email",
-        }),
-    )
     phone = forms.CharField(
         max_length=30,
         label="Telefon raqami",
@@ -35,11 +28,8 @@ class RegistrationForm(UserCreationForm):
 
     class Meta:
         model = get_user_model()
-        fields = ("username", "email")
-        labels = {
-            "username": "Foydalanuvchi nomi",
-            "email": "Email",
-        }
+        fields = ("username",)
+        labels = {"username": "Foydalanuvchi nomi"}
         widgets = {
             "username": forms.TextInput(attrs={
                 "placeholder": "Masalan: jm_user",
@@ -80,7 +70,7 @@ class RegistrationForm(UserCreationForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
-        user.email = self.cleaned_data["email"].strip()
+        user.email = ""
         user.is_staff = False
         user.is_superuser = False
         user.is_active = True

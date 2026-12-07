@@ -5,7 +5,6 @@
   <span class="eyebrow">JMmarket hisobingiz</span>
   <h1>Salom, {% if user.customer_profile.customer_name %}{{ user.customer_profile.customer_name }}{% else %}{{ user.username }}{% endif %}</h1>
   <p>
-    {% if user.email %}{{ user.email }} · {% endif %}
     {% if user.customer_profile.phone %}{{ user.customer_profile.phone }} · {% endif %}
     Bu yerda hisobingiz bilan bergan buyurtmalaringiz ko‘rinadi.
   </p>
@@ -22,7 +21,6 @@
     <dl>
       <div><dt>Foydalanuvchi</dt><dd>{{ user.username }}</dd></div>
       <div><dt>Ism-familiya</dt><dd>{{ user.customer_profile.customer_name|default:'Kiritilmagan' }}</dd></div>
-      <div><dt>Email</dt><dd>{{ user.email|default:'Kiritilmagan' }}</dd></div>
       <div><dt>Telefon</dt><dd>{{ user.customer_profile.phone|default:'Kiritilmagan' }}</dd></div>
       <div><dt>Manzil</dt><dd>{{ user.customer_profile.address|default:'Kiritilmagan' }}</dd></div>
     </dl>

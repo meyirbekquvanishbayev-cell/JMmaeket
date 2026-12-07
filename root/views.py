@@ -69,7 +69,6 @@ def register(request):
             defaults={
                 "customer_name": user.username,
                 "phone": form.cleaned_data["phone"],
-                "email": form.cleaned_data["email"],
             },
         )
         auth_login(request, user)

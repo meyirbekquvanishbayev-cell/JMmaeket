@@ -274,8 +274,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(CustomerProfile, site=admin_site)
 class CustomerProfileAdmin(admin.ModelAdmin):
-    list_display = ("customer_name", "phone", "email", "user", "map_link")
-    search_fields = ("customer_name", "phone", "email", "user__username")
+    list_display = ("customer_name", "phone", "user", "map_link")
+    search_fields = ("customer_name", "phone", "user__username")
     list_select_related = ("user",)
 
     @admin.display(description="Xarita")
