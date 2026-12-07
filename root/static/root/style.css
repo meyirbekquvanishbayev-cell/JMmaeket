@@ -732,4 +732,69 @@ body{
 }
 .add-button{background:#6c3cf0;color:#ffffff}
 .add-button:hover{background:#5030bd}
+
+/* Zento signup visual copy */
+.auth-wrap{
+  min-height:66vh;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#f6f1ff,#edf8ff);
+  width:100%;
+  max-width:none;
+  padding:45px 16px;
+}
+.zento-register-card{
+  width:min(440px,100%);
+  padding:32px;
+  border:0;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 12px 36px rgba(41,30,77,.10);
+}
+.zento-register-card h1{
+  margin:0 0 8px;
+  text-align:left;
+  font-size:34px;
+  color:#1f2026;
+}
+.zento-register-intro{
+  margin:0 0 20px;
+  color:#70727c;
+  font-size:13px;
+  line-height:1.6;
+}
+.zento-register-form{
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.zento-register-form .form-field label{
+  color:#1f2026;
+  font-size:12px;
+}
+.zento-register-form .form-field input{
+  min-height:46px;
+  border:1px solid #e7e7ec;
+  border-radius:9px;
+  background:#fff;
+  color:#1f2026;
+  font-size:13px;
+}
+.zento-register-form .form-field input:focus{
+  border-color:#6c3cf0;
+  box-shadow:0 0 0 3px rgba(108,60,240,.12);
+}
+.zento-register-card .auth-submit{
+  min-height:46px;
+  background:#6c3cf0;
+  color:#fff;
+  border-radius:9px;
+}
+.zento-register-card .auth-submit:hover{
+  background:#5030bd;
+}
+.zento-register-card .auth-switch a{
+  color:#6c3cf0;
+  font-weight:800;
+}
 @media(max-width:650px){.branch-grid{grid-template-columns:1fr}}

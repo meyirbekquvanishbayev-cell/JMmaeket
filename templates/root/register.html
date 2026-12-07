@@ -2,13 +2,10 @@
 {% block title %}Ro‘yxatdan o‘tish — JMmarket{% endblock %}
 {% block content %}
 <section class="container auth-wrap">
-  <div class="auth-card register-card">
-    <div class="register-heading">
-      <div><span class="eyebrow">JMmarket hisobini oching</span><h1>Ro‘yxatdan o‘tish</h1></div>
-      <span class="register-step">1 / 1</span>
-    </div>
-    <p class="auth-intro">Hisob bilan buyurtmalar tarixi, saqlangan manzil va sharhlar bitta joyda bo‘ladi.</p>
-    <form method="post" class="auth-form register-form">{% csrf_token %}
+  <div class="auth-card register-card zento-register-card">
+    <h1>Hisob yaratish</h1>
+    <p class="auth-intro zento-register-intro">Buyurtmalarni kuzating, saqlangan manzil va sharhlarni bir joyda boshqaring.</p>
+    <form method="post" class="auth-form register-form zento-register-form">{% csrf_token %}
       {% for field in form %}
       <div class="form-field register-field{% if 'password' in field.name %} password-field{% endif %}">
         <label for="{{ field.id_for_label }}">{{ field.label }}</label>
