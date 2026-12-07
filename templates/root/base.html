@@ -26,9 +26,6 @@
             <a class="account-link" href="{% url 'profile' %}">Mening profilim</a>
           {% endif %}
           <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="logout-button" type="submit">Chiqish</button></form>
-        {% else %}
-          <a class="account-link" href="{% url 'login' %}">Kirish</a>
-          <a class="register-link" href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
         {% endif %}
       </div>
       <a class="cart-link" href="{% url 'cart' %}"><span aria-hidden="true">▣</span> Savat</a>

@@ -50,6 +50,12 @@ class AdminFeaturesTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "root/style.css")
 
+    def test_guest_store_header_has_no_login_or_registration_buttons(self):
+        self.client.logout()
+        response = self.client.get(reverse("home"))
+        self.assertNotContains(response, ">Kirish<")
+        self.assertNotContains(response, "Ro‘yxatdan o‘tish")
+
     def test_only_superuser_can_open_admin_panel(self):
         customer = get_user_model().objects.create_user(
             username="ordinary-customer",
