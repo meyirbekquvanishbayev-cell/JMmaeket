@@ -291,6 +291,40 @@ class AdminFeaturesTests(TestCase):
         self.assertContains(response, "2 dona")
         self.assertContains(response, "1250")
 
+    def test_profile_shows_order_status_and_estimated_delivery_date(self):
+        user = get_user_model().objects.create_user(
+            username="delivery-tracker",
+            password="StrongPass8",
+        )
+        self.client.force_login(user)
+        order = Order.objects.create(
+            customer_name="Yetkazish mijoz",
+            phone="+998901234567",
+            address="Toshkent",
+            status=Order.Status.SENT,
+            estimated_delivery_date="2026-12-12",
+            user=user,
+        )
+        OrderItem.objects.create(
+            order=order,
+            product=self.product,
+            product_name=self.product.name,
+            unit_price="1250",
+            quantity=1,
+        )
+
+        response = self.client.get(reverse("profile"))
+        self.assertContains(response, "Buyurtma holati")
+        self.assertContains(response, "Taxminiy yetkazish")
+        self.assertContains(response, "12.12.2026")
+        self.assertContains(response, "Yo‘lda")
+
+        confirmation = self.client.get(
+            reverse("order_success", args=[order.review_key])
+        )
+        self.assertContains(confirmation, "Taxminiy yetkazish sanasi")
+        self.assertContains(confirmation, "12.12.2026")
+
     def test_profile_support_sections_and_admin_message(self):
         user = get_user_model().objects.create_user(
             username="support-mijoz",

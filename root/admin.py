@@ -523,6 +523,10 @@ class OrderAdmin(admin.ModelAdmin):
             "fields": ("payment_method", "payment_status"),
             "description": "Click/Payme to‘lovi mijozga havola yuborilgach, haqiqatan to‘langanidan so‘ng “To‘langan” deb belgilang.",
         }),
+        ("Yetkazib berish", {
+            "fields": ("estimated_delivery_date",),
+            "description": "Buyurtma taxminan qachon yetkazilishini admin paneldan belgilang.",
+        }),
         ("Vaqt", {"fields": ("created_at",), "classes": ("collapse",)}),
     )
 

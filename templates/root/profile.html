@@ -60,6 +60,33 @@
         <strong>{{ order.total|floatformat:0 }} so‘m</strong>
         {% if order.status == 'completed' %}<a class="profile-review-link" href="{% url 'order_success' order.review_key %}">Sharhlarni ko‘rish / yozish</a>{% endif %}
       </div>
+      <div class="order-tracking">
+        <div class="order-tracking-title">
+          <strong>Buyurtma holati</strong>
+          {% if order.estimated_delivery_date %}
+          <span><b>Taxminiy yetkazish:</b> {{ order.estimated_delivery_date|date:"d.m.Y" }}</span>
+          {% else %}
+          <span><b>Taxminiy yetkazish:</b> Admin hali sanani belgilmadi</span>
+          {% endif %}
+        </div>
+        <div class="order-progress">
+          <span class="{% if order.status == 'new' or order.status == 'processing' or order.status == 'sent' or order.status == 'completed' %}is-active{% endif %}">
+            <i>1</i><b>Qabul qilindi</b>
+          </span>
+          <span class="{% if order.status == 'processing' or order.status == 'sent' or order.status == 'completed' %}is-active{% endif %}">
+            <i>2</i><b>Tayyorlanmoqda</b>
+          </span>
+          <span class="{% if order.status == 'sent' or order.status == 'completed' %}is-active{% endif %}">
+            <i>3</i><b>Yo‘lda</b>
+          </span>
+          <span class="{% if order.status == 'completed' %}is-active{% endif %}">
+            <i>4</i><b>Yetkazildi</b>
+          </span>
+        </div>
+        {% if order.status == 'cancelled' %}
+        <p class="order-tracking-alert">Buyurtma bekor qilindi. Tafsilot uchun admin bilan bog‘laning.</p>
+        {% endif %}
+      </div>
       {% if order.status == 'completed' %}
       <div class="order-reviews">
         <h3>Sharhlar</h3>

@@ -83,6 +83,7 @@ def profile(request):
     orders = Order.objects.filter(user=request.user).prefetch_related(
         "items__review",
         "items__product",
+        "status_history",
     )
     support_messages = request.user.support_messages.all()
     support_form = SupportMessageForm(request.POST or None)

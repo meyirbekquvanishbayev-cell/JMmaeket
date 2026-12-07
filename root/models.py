@@ -339,6 +339,11 @@ class Order(models.Model):
         default=PaymentStatus.PENDING,
         verbose_name="To‘lov holati",
     )
+    estimated_delivery_date = models.DateField(
+        null=True,
+        blank=True,
+        verbose_name="Taxminiy yetkazib berish sanasi",
+    )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Yaratilgan vaqt")
     review_key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
 
