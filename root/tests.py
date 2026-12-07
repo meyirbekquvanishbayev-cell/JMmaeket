@@ -448,6 +448,8 @@ class AdminFeaturesTests(TestCase):
         self.assertNotContains(page, "cartocdn.com")
         self.assertContains(page, "leaflet@1.9.4")
         self.assertContains(page, 'name="latitude"')
+        self.assertContains(page, "navigator.geolocation")
+        self.assertContains(page, "maximumAge")
 
         response = self.client.post(reverse("checkout"), {
             "customer_name": "Xarita mijoz",

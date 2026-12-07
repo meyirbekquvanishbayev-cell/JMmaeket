@@ -245,17 +245,34 @@
         coordinates.textContent = "Brauzeringiz joylashuvni aniqlashni qo‘llamaydi. Xaritani bosing.";
         return;
       }
+      locateButton.disabled = true;
       coordinates.textContent = "Joylashuv aniqlanmoqda...";
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const {latitude, longitude} = position.coords;
-          if (map) map.setView([latitude, longitude], 16);
+          locateButton.disabled = false;
+          if (map) {
+            map.setView([latitude, longitude], 17);
+          }
           selectPoint(latitude, longitude);
+          const accuracy = Number(position.coords.accuracy);
+          if (Number.isFinite(accuracy) && accuracy > 0) {
+            coordinates.textContent += ` • Aniqlik: ${Math.round(accuracy)} m`;
+          }
         },
-        () => {
-          coordinates.textContent = "Joylashuv olinmadi. Ruxsat bering yoki xaritadan nuqta tanlang.";
+        (error) => {
+          locateButton.disabled = false;
+          if (error.code === 1) {
+            coordinates.textContent = "Joylashuvga ruxsat berilmadi. Brauzer ruxsatini yoqing yoki xaritadan nuqta tanlang.";
+          } else if (error.code === 2) {
+            coordinates.textContent = "Hozirgi joylashuv aniqlanmadi. GPS yoki joylashuv xizmatini yoqing.";
+          } else if (error.code === 3) {
+            coordinates.textContent = "Joylashuvni aniqlash vaqti tugadi. Qayta urinib ko‘ring.";
+          } else {
+            coordinates.textContent = "Joylashuv olinmadi. Ruxsat bering yoki xaritadan nuqta tanlang.";
+          }
         },
-        {enableHighAccuracy: true, timeout: 10000}
+        {enableHighAccuracy: true, timeout: 15000, maximumAge: 30000}
       );
     });
   };
