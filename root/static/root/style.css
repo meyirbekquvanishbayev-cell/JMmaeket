@@ -1,4 +1,4 @@
-:root{--ink:#18130f;--muted:#81766d;--line:#e7d9c9;--paper:#f7f1e8;--white:#fffaf4;--green:#d66a1f;--green-dark:#a64020;--soft:#f1d6b8;--danger:#c62f25;--shadow:0 18px 55px rgba(56,25,10,.10)}
+:root{--ink:#18130f;--muted:#686b70;--line:#d6d8da;--paper:#e7e8ea;--white:#f8f8f8;--green:#d66a1f;--green-dark:#a64020;--soft:#ededee;--danger:#c62f25;--shadow:0 18px 55px rgba(25,27,30,.10)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -332,7 +332,9 @@ h1,h2,h3,p{margin-top:0}
 @media(max-width:650px){.header-inner{gap:6px}.brand{font-size:15px;gap:6px}.brand-mark{width:29px;height:29px}.main-nav{flex:1;justify-content:center;gap:5px}.main-nav a:first-child,.main-nav a:nth-child(2){display:none}.main-nav a{font-size:10px;white-space:nowrap}.account-links{gap:5px}.account-link{font-size:10px;max-width:44px}.register-link{display:none}.logout-button{font-size:10px}.cart-link{padding:7px 8px;font-size:11px;gap:5px}.cart-link span{font-size:14px}.auth-card{padding:24px 19px}.auth-card h1{font-size:27px}.order-card{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px}.order-main{grid-column:1}.order-products{grid-column:1/-1;padding-top:7px;border-top:1px solid var(--line)}.order-end{grid-column:2;grid-row:1;align-items:end}.profile-heading{align-items:start}.profile-heading h2{font-size:20px}.profile-heading .button{padding:0 11px;font-size:10px}.order-status{font-size:8px}}
 
 /* Dark-orange/red store theme */
-body{background:#f6efe4}
+body{background:
+  radial-gradient(circle at 82% 5%,rgba(120,124,130,.12),transparent 22rem),
+  #e7e8ea}
 .site-header{background:rgba(24,19,15,.96);border-bottom-color:#33271d}
 .brand,.main-nav,.main-nav a,.account-link,.account-links,.logout-button{color:#fff8ef}
 .main-nav a:hover,.text-link:hover,.continue-link:hover,.account-link:hover,.logout-button:hover{color:#f09a45}
@@ -387,11 +389,11 @@ body{background:#f6efe4}
   --amber-light:#ed8b38;
   --red:#c62f25;
   --cream:#fff8ef;
-  --cream-bg:#f6efe4;
+  --cream-bg:#e7e8ea;
 }
 body{
   background:
-    radial-gradient(circle at 82% 5%,rgba(214,106,31,.08),transparent 22rem),
+    radial-gradient(circle at 82% 5%,rgba(120,124,130,.12),transparent 22rem),
     var(--cream-bg);
   color:var(--black);
 }
