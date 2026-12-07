@@ -79,7 +79,10 @@ def register(request):
 
 @login_required
 def profile(request):
-    orders = Order.objects.filter(user=request.user).prefetch_related("items__review")
+    orders = Order.objects.filter(user=request.user).prefetch_related(
+        "items__review",
+        "items__product",
+    )
     return render(request, "root/profile.html", {"orders": orders})
 
 

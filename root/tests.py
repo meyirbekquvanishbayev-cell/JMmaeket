@@ -302,6 +302,32 @@ class AdminFeaturesTests(TestCase):
         with self.assertRaises(ValidationError):
             self.product.full_clean()
 
+    def test_profile_shows_ordered_products_with_images_and_quantity(self):
+        user = get_user_model().objects.create_user(
+            username="profile-products",
+            password="StrongPass8",
+        )
+        self.client.force_login(user)
+        order = Order.objects.create(
+            customer_name="Profil mijoz",
+            phone="+998901234567",
+            address="Toshkent",
+            user=user,
+        )
+        OrderItem.objects.create(
+            order=order,
+            product=self.product,
+            product_name=self.product.name,
+            unit_price="1250",
+            quantity=2,
+        )
+
+        response = self.client.get(reverse("profile"))
+        self.assertContains(response, "profile-product")
+        self.assertContains(response, "Sinov mahsuloti")
+        self.assertContains(response, "2 dona")
+        self.assertContains(response, "1250")
+
     def test_signed_in_customer_details_are_prefilled_and_saved_for_next_checkout(self):
         user = get_user_model().objects.create_user(
             username="returning-customer",

@@ -24,7 +24,18 @@
         <span class="order-date">{{ order.created_at|date:'d.m.Y, H:i' }}</span>
       </div>
       <div class="order-products">
-        {% for item in order.items.all %}<span>{{ item.product_name }} × {{ item.quantity }}</span>{% endfor %}
+        {% for item in order.items.all %}
+        <article class="profile-product">
+          <a class="profile-product-image" href="{% if item.product %}{% url 'product_detail' item.product.pk %}{% else %}{% url 'products' %}{% endif %}">
+            {% if item.product.display_image_url %}<img src="{{ item.product.display_image_url }}" alt="{{ item.product_name }}" loading="lazy">{% else %}<span>{{ item.product_name|first|upper }}</span>{% endif %}
+          </a>
+          <div class="profile-product-info">
+            <a href="{% if item.product %}{% url 'product_detail' item.product.pk %}{% else %}{% url 'products' %}{% endif %}">{{ item.product_name }}</a>
+            <small>{{ item.quantity }} dona × {{ item.unit_price|floatformat:0 }} so‘m</small>
+          </div>
+          <strong>{{ item.unit_price|floatformat:0 }} so‘m</strong>
+        </article>
+        {% endfor %}
       </div>
       <div class="order-end">
         <span class="order-status status-{{ order.status }}">{{ order.get_status_display }}</span>
