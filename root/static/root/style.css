@@ -738,6 +738,171 @@ body{
 .add-button{background:#6c3cf0;color:#ffffff}
 .add-button:hover{background:#5030bd}
 
+/* Premium Zento-like visual finish */
+body{
+  background:
+    radial-gradient(circle at 12% 8%,rgba(108,60,240,.055),transparent 22rem),
+    radial-gradient(circle at 88% 22%,rgba(30,164,201,.055),transparent 24rem),
+    linear-gradient(180deg,#fbfbfd 0%,#f8f8fb 48%,#ffffff 100%);
+  color:#1f2026;
+}
+.site-header{
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(231,231,236,.82);
+  box-shadow:0 8px 30px rgba(41,30,77,.035);
+}
+.header-inner{
+  height:82px;
+}
+.brand-mark{
+  background:linear-gradient(145deg,#7953ef,#5a31d9);
+  box-shadow:0 8px 18px rgba(108,60,240,.20);
+}
+.main-nav a{
+  transition:color .18s, transform .18s;
+}
+.main-nav a:hover{
+  transform:translateY(-1px);
+}
+.hero{
+  min-height:500px;
+  border:1px solid rgba(137,123,220,.18);
+  background:
+    radial-gradient(circle at 78% 28%,rgba(255,255,255,.82),transparent 14rem),
+    linear-gradient(125deg,#eeeaff 0%,#dddafa 42%,#d8f4fa 100%);
+  box-shadow:0 24px 70px rgba(79,57,138,.10);
+}
+.hero:after{
+  border-color:rgba(108,60,240,.10);
+  box-shadow:0 0 0 35px rgba(108,60,240,.025),0 0 0 70px rgba(108,60,240,.018);
+}
+.hero h1{
+  text-shadow:0 8px 32px rgba(255,255,255,.45);
+}
+.hero h1 span{
+  background:linear-gradient(90deg,#6c3cf0,#8b5cf6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-search{
+  min-height:58px;
+  border:1px solid rgba(225,222,238,.95);
+  box-shadow:0 12px 30px rgba(69,54,118,.09);
+}
+.hero-search button{
+  border-radius:10px;
+  box-shadow:0 8px 18px rgba(108,60,240,.18);
+}
+.art-card-main{
+  background:linear-gradient(145deg,#8b5cf6,#5e35d7);
+  box-shadow:0 26px 65px rgba(108,60,240,.25);
+}
+.art-card-float{
+  border:1px solid rgba(231,231,236,.9);
+  box-shadow:0 18px 45px rgba(49,38,82,.12);
+}
+.section-heading h2,
+.page-intro h1{
+  letter-spacing:-1.5px;
+}
+.category-chip,
+.product-card,
+.filter-panel,
+.cart-item,
+.cart-summary,
+.checkout-form,
+.checkout-summary,
+.auth-card,
+.order-card,
+.feedback-card,
+.success-card,
+.review-card,
+.delivery-note,
+.quality-note,
+.use-case-box,
+.review-empty,
+.matcher-form,
+.matcher-aside,
+.profile-info-card,
+.profile-store-card,
+.profile-support-card{
+  background:rgba(255,255,255,.96);
+  border:1px solid rgba(231,231,236,.92);
+  box-shadow:0 14px 38px rgba(41,30,77,.075);
+  backdrop-filter:blur(8px);
+}
+.category-chip{
+  background:linear-gradient(135deg,#ffffff,#faf9ff);
+}
+.category-chip:hover,
+.category-chip.is-active{
+  border-color:#d9d0ff;
+  box-shadow:0 14px 32px rgba(108,60,240,.10);
+  transform:translateY(-3px);
+}
+.chip-icon,
+.quality-icon,
+.matcher-aside-icon,
+.review-empty-icon,
+.feedback-product-icon{
+  background:#eee9ff;
+  border:1px solid #ddd5fb;
+  color:#6c3cf0;
+}
+.product-card{
+  border-radius:18px;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+}
+.product-card:hover{
+  border-color:#d9d0ff;
+  box-shadow:0 20px 48px rgba(60,45,110,.12);
+  transform:translateY(-5px);
+}
+.product-image,
+.detail-image,
+.cart-thumb{
+  background:linear-gradient(145deg,#f7f6fb,#eef8fb);
+}
+.add-button{
+  background:linear-gradient(145deg,#7953ef,#5a31d9);
+  box-shadow:0 8px 18px rgba(108,60,240,.18);
+}
+.add-button:hover{
+  background:#5030bd;
+  transform:translateY(-1px) scale(1.04);
+}
+.button-dark,
+.checkout-submit,
+.hero-search button{
+  background:linear-gradient(135deg,#7953ef,#5a31d9);
+  box-shadow:0 10px 24px rgba(108,60,240,.16);
+}
+.button-dark:hover,
+.checkout-submit:hover,
+.hero-search button:hover{
+  background:#5030bd;
+  box-shadow:0 13px 28px rgba(108,60,240,.22);
+}
+.order-status.status-completed,
+.status-completed{
+  background:#e8f7ef;
+  color:#177548;
+}
+.order-progress>span.is-active{
+  background:#eee9ff;
+  color:#5a3bb5;
+}
+.order-progress>span.is-active i{
+  background:linear-gradient(145deg,#7953ef,#5a31d9);
+  color:#fff;
+}
+.site-footer{
+  background:#242329;
+  border-top:1px solid #242329;
+}
+
 /* Zento signup visual copy */
 .auth-wrap{
   min-height:66vh;
