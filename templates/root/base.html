@@ -20,7 +20,7 @@
       </nav>
       <div class="account-links">
         {% if user.is_authenticated %}
-          {% if user.is_staff or user.is_superuser %}
+          {% if user.is_superuser %}
             <a class="account-link" href="{% url 'admin:index' %}">Boshqaruv</a>
           {% else %}
             <a class="account-link" href="{% url 'profile' %}">Mening profilim</a>

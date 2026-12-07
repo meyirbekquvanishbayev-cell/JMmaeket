@@ -50,6 +50,34 @@ class AdminFeaturesTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "root/style.css")
 
+    def test_only_superuser_can_open_admin_panel(self):
+        customer = get_user_model().objects.create_user(
+            username="ordinary-customer",
+            password="StrongPass8",
+        )
+        staff = get_user_model().objects.create_user(
+            username="ordinary-staff",
+            password="StrongPass8",
+            is_staff=True,
+        )
+
+        self.client.force_login(customer)
+        customer_admin = self.client.get("/admin/")
+        self.assertIn(customer_admin.status_code, (302, 403))
+        customer_home = self.client.get(reverse("home"))
+        self.assertContains(customer_home, "Mening profilim")
+        self.assertNotContains(customer_home, "Boshqaruv")
+
+        self.client.force_login(staff)
+        staff_admin = self.client.get("/admin/")
+        self.assertIn(staff_admin.status_code, (302, 403))
+        staff_home = self.client.get(reverse("home"))
+        self.assertNotContains(staff_home, "Boshqaruv")
+
+        self.client.force_login(self.admin_user)
+        superuser_admin = self.client.get("/admin/")
+        self.assertEqual(superuser_admin.status_code, 200)
+
     def test_registered_customers_are_listed_in_admin(self):
         user = get_user_model().objects.create_user(
             username="registered-mijoz",
@@ -610,9 +638,7 @@ class AdminFeaturesTests(TestCase):
         response = self.client.get(
             reverse("admin:root_product_change", args=[self.product.pk])
         )
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "name=\"stock\"")
-        self.assertNotContains(response, "name=\"price\"")
+        self.assertIn(response.status_code, (302, 403))
         self.assertEqual(
             self.client.get(reverse("admin:sales-report")).status_code,
             302,

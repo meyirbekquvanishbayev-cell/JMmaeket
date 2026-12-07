@@ -41,6 +41,13 @@ class JMmarketAdminSite(admin.AdminSite):
     index_title = "Do‘kon ma’lumotlarini boshqarish"
     index_template = "admin/index.html"
 
+    def has_permission(self, request):
+        return bool(
+            request.user.is_active
+            and request.user.is_authenticated
+            and request.user.is_superuser
+        )
+
     def get_urls(self):
         return [
             path(
