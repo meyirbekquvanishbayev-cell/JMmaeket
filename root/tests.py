@@ -56,6 +56,20 @@ class AdminFeaturesTests(TestCase):
         self.assertNotContains(response, ">Kirish<")
         self.assertNotContains(response, "Ro‘yxatdan o‘tish")
 
+    def test_logout_keeps_store_navigation_visible(self):
+        user = get_user_model().objects.create_user(
+            username="logout-mijoz",
+            password="StrongPass8",
+        )
+        self.client.force_login(user)
+        response = self.client.post(reverse("logout"), follow=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Bosh sahifa")
+        self.assertContains(response, "Mahsulotlar")
+        self.assertContains(response, "Savat")
+        self.assertContains(response, "Xush kelibsiz")
+        self.assertNotContains(response, "Mening profilim")
+
     def test_only_superuser_can_open_admin_panel(self):
         customer = get_user_model().objects.create_user(
             username="ordinary-customer",

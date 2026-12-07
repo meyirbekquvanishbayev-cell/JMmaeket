@@ -26,6 +26,8 @@
             <a class="account-link" href="{% url 'profile' %}">Mening profilim</a>
           {% endif %}
           <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="logout-button" type="submit">Chiqish</button></form>
+        {% else %}
+          <span class="guest-store-label">Xush kelibsiz</span>
         {% endif %}
       </div>
       <a class="cart-link" href="{% url 'cart' %}"><span aria-hidden="true">▣</span> Savat</a>

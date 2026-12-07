@@ -253,6 +253,7 @@ h1,h2,h3,p{margin-top:0}
 @media(max-width:370px){.container{width:calc(100% - 24px)}.main-nav{gap:8px}.main-nav a{font-size:10px}.hero{padding-inline:18px}.hero h1{font-size:39px}.product-image{height:130px}.category-chip{font-size:11px}}
 @media(max-width:650px){.main-nav{flex:1;justify-content:center;gap:8px}.main-nav a:first-child{display:none}.main-nav a{font-size:10px;white-space:nowrap}.hero-link{font-size:11px}.matcher-layout{grid-template-columns:1fr;padding-bottom:35px}.matcher-form,.matcher-aside{padding:19px}.matcher-aside{display:none}.matcher-grid,.review-grid,.feedback-list{grid-template-columns:1fr}.matcher-results{padding-bottom:58px}.matcher-results .section-heading h2,.review-section .section-heading h2{font-size:21px}.match-card .product-image{height:190px}.review-section{padding-bottom:55px}.feedback-section{padding-bottom:55px}.review-empty{align-items:start;padding:14px}.review-empty p{line-height:1.5}}
 .account-links{display:flex;align-items:center;gap:13px;white-space:nowrap}
+.guest-store-label{color:#686b70;font-size:10px;font-weight:800}
 .account-link{max-width:115px;overflow:hidden;text-overflow:ellipsis;color:#526253;font-size:12px;font-weight:700}
 .account-link:hover{color:#78974f}
 .register-link{padding:9px 12px;border:1px solid #dfe6d8;border-radius:10px;background:#fff;font-size:11px;font-weight:700}
