@@ -83,7 +83,7 @@ class AdminFeaturesTests(TestCase):
         for product in products:
             if product.uploaded_image or product.name == "Sinov mahsuloti":
                 continue
-            self.assertTrue(product.image_url)
+            self.assertTrue(product.image_url, f"Missing image for {product.name}")
             if product.image_url.startswith("/static/root/"):
                 static_path = Path("root/static") / product.image_url.removeprefix("/static/")
                 self.assertTrue(static_path.is_file(), f"Missing image: {static_path}")
