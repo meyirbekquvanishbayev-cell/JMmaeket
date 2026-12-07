@@ -25,6 +25,11 @@
         <input id="map-address-search" type="search" placeholder="Manzilni qidiring: shahar, ko‘cha, uy" autocomplete="street-address">
         <button class="map-location-button" id="search-map-address" type="button">Manzilni topish</button>
       </div>
+      <div class="map-provider-switch" aria-label="Xarita ko‘rinishi">
+        <button type="button" class="is-active" data-map-provider="street">Ko‘chalar</button>
+        <button type="button" data-map-provider="satellite">Sputnik</button>
+        <button type="button" data-map-provider="topographic">Rel'yef</button>
+      </div>
       <div class="delivery-map-frame">
         <div id="delivery-map" role="application" aria-label="Yetkazib berish joyini belgilash xaritasi"></div>
         <button id="delivery-map-fallback" class="delivery-map-fallback" type="button" aria-label="Xaritada yetkazib berish joyini tanlang">
@@ -71,6 +76,7 @@
     const searchButton = document.getElementById("search-map-address");
     const fallbackMap = document.getElementById("delivery-map-fallback");
     const fallbackPin = document.getElementById("delivery-map-fallback-pin");
+    const providerButtons = Array.from(document.querySelectorAll("[data-map-provider]"));
     if (!mapElement || !latitudeInput || !longitudeInput || !addressInput) {
       return;
     }
@@ -170,7 +176,7 @@
       );
       const tileOptions = {
         maxZoom: 19,
-        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS'
+        attribution: 'Tiles &copy; Esri &mdash; Streets, cities and landmarks'
       };
       let activeLayer = L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
@@ -182,6 +188,34 @@
         });
       };
       enableMapTiles(activeLayer);
+      const mapProviders = {
+        street: {
+          url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          attribution: "Tiles © Esri — Streets, cities and landmarks"
+        },
+        satellite: {
+          url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          attribution: "Tiles © Esri — Satellite imagery"
+        },
+        topographic: {
+          url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+          attribution: "Tiles © Esri — Topographic"
+        }
+      };
+      providerButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const provider = mapProviders[button.dataset.mapProvider];
+          if (!provider) return;
+          providerButtons.forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+          map.removeLayer(activeLayer);
+          activeLayer = L.tileLayer(provider.url, {
+            maxZoom: 19,
+            attribution: provider.attribution
+          }).addTo(map);
+          enableMapTiles(activeLayer);
+        });
+      });
       if (hasSavedPoint) {
         marker = L.marker([savedLatitude, savedLongitude]).addTo(map);
       }

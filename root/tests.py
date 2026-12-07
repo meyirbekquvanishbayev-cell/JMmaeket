@@ -450,6 +450,8 @@ class AdminFeaturesTests(TestCase):
         self.assertContains(page, 'name="latitude"')
         self.assertContains(page, "navigator.geolocation")
         self.assertContains(page, "maximumAge")
+        self.assertContains(page, "data-map-provider=\"satellite\"")
+        self.assertContains(page, "World_Imagery")
 
         response = self.client.post(reverse("checkout"), {
             "customer_name": "Xarita mijoz",
