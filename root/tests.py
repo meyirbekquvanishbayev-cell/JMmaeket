@@ -21,6 +21,7 @@ from .models import (
     ProductComment,
     ProductReview,
     StockHistory,
+    SupportMessage,
 )
 
 
@@ -327,6 +328,26 @@ class AdminFeaturesTests(TestCase):
         self.assertContains(response, "Sinov mahsuloti")
         self.assertContains(response, "2 dona")
         self.assertContains(response, "1250")
+
+    def test_profile_support_sections_and_admin_message(self):
+        user = get_user_model().objects.create_user(
+            username="support-mijoz",
+            password="StrongPass8",
+        )
+        self.client.force_login(user)
+
+        page = self.client.get(reverse("profile"))
+        self.assertContains(page, "Mening ma’lumotlarim")
+        self.assertContains(page, "Magazin haqida")
+        self.assertContains(page, "Admin bilan bog‘lanish")
+
+        response = self.client.post(reverse("profile"), {
+            "subject": "Buyurtma #10 muammosi",
+            "message": "Buyurtma holati yangilanmagan.",
+        })
+        self.assertEqual(response.status_code, 302)
+        support = SupportMessage.objects.get(user=user)
+        self.assertEqual(support.subject, "Buyurtma #10 muammosi")
 
     def test_signed_in_customer_details_are_prefilled_and_saved_for_next_checkout(self):
         user = get_user_model().objects.create_user(

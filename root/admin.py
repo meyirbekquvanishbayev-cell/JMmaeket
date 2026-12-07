@@ -29,6 +29,7 @@ from .models import (
     ProductComment,
     ProductReview,
     StockHistory,
+    SupportMessage,
 )
 
 
@@ -807,3 +808,21 @@ class ProductCommentAdmin(admin.ModelAdmin):
     readonly_fields = ("product", "name", "rating", "comment", "created_at")
     list_select_related = ("product",)
     list_per_page = 50
+
+
+@admin.register(SupportMessage, site=admin_site)
+class SupportMessageAdmin(admin.ModelAdmin):
+    list_display = ("subject", "user", "status", "created_at", "answered_at")
+    list_filter = ("status", "created_at")
+    search_fields = ("subject", "message", "admin_reply", "user__username", "user__email")
+    list_select_related = ("user",)
+    readonly_fields = ("user", "subject", "message", "created_at")
+    fields = ("user", "subject", "message", "status", "admin_reply", "created_at", "answered_at")
+    list_per_page = 30
+
+    def save_model(self, request, obj, form, change):
+        if obj.admin_reply.strip() and obj.status != SupportMessage.Status.ANSWERED:
+            obj.status = SupportMessage.Status.ANSWERED
+        if obj.status == SupportMessage.Status.ANSWERED and obj.answered_at is None:
+            obj.answered_at = timezone.now()
+        super().save_model(request, obj, form, change)

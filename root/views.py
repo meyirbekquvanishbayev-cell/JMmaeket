@@ -15,6 +15,7 @@ from .forms import (
     ProductCommentForm,
     ProductReviewForm,
     RegistrationForm,
+    SupportMessageForm,
 )
 from .models import (
     Category,
@@ -25,6 +26,7 @@ from .models import (
     Product,
     ProductComment,
     ProductReview,
+    SupportMessage,
 )
 
 
@@ -83,7 +85,19 @@ def profile(request):
         "items__review",
         "items__product",
     )
-    return render(request, "root/profile.html", {"orders": orders})
+    support_messages = request.user.support_messages.all()
+    support_form = SupportMessageForm(request.POST or None)
+    if request.method == "POST" and support_form.is_valid():
+        support = support_form.save(commit=False)
+        support.user = request.user
+        support.save()
+        messages.success(request, "Admin xabaringiz qabul qilindi. Javob profilingizda ko‘rinadi.")
+        return redirect("profile")
+    return render(request, "root/profile.html", {
+        "orders": orders,
+        "support_messages": support_messages,
+        "support_form": support_form,
+    })
 
 
 def product_list(request):

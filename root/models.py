@@ -100,6 +100,43 @@ class CustomerProfile(models.Model):
         return self.customer_name
 
 
+class SupportMessage(models.Model):
+    class Status(models.TextChoices):
+        NEW = "new", "Yangi"
+        IN_PROGRESS = "in_progress", "Ko‘rib chiqilmoqda"
+        ANSWERED = "answered", "Javob berildi"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="support_messages",
+        verbose_name="Foydalanuvchi",
+    )
+    subject = models.CharField(max_length=180, verbose_name="Mavzu")
+    message = models.TextField(verbose_name="Muammo haqida")
+    status = models.CharField(
+        max_length=12,
+        choices=Status.choices,
+        default=Status.NEW,
+        verbose_name="Holati",
+    )
+    admin_reply = models.TextField(blank=True, verbose_name="Admin javobi")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Yuborilgan vaqt")
+    answered_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name="Javob berilgan vaqt",
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Admin bilan bog‘lanish"
+        verbose_name_plural = "Admin bilan bog‘lanishlar"
+
+    def __str__(self):
+        return f"{self.user.username} — {self.subject}"
+
+
 class ProductQuerySet(models.QuerySet):
     def with_current_price(self):
         return self.annotate(

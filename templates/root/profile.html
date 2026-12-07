@@ -11,6 +11,24 @@
   </p>
 </section>
 <section class="container profile-section">
+  <nav class="profile-tabs" aria-label="Profil bo‘limlari">
+    <a href="#profile-info" class="is-active">Mening ma’lumotlarim</a>
+    <a href="#profile-orders">Mening buyurtmalarim</a>
+    <a href="#store-info">Magazin haqida</a>
+    <a href="#support">Admin bilan bog‘lanish</a>
+  </nav>
+  <article class="profile-info-card" id="profile-info">
+    <div><span class="eyebrow">Shaxsiy ma’lumotlar</span><h2>Mening ma’lumotlarim</h2></div>
+    <dl>
+      <div><dt>Foydalanuvchi</dt><dd>{{ user.username }}</dd></div>
+      <div><dt>Ism-familiya</dt><dd>{{ user.customer_profile.customer_name|default:'Kiritilmagan' }}</dd></div>
+      <div><dt>Email</dt><dd>{{ user.email|default:'Kiritilmagan' }}</dd></div>
+      <div><dt>Telefon</dt><dd>{{ user.customer_profile.phone|default:'Kiritilmagan' }}</dd></div>
+      <div><dt>Manzil</dt><dd>{{ user.customer_profile.address|default:'Kiritilmagan' }}</dd></div>
+    </dl>
+    <a class="button button-dark" href="{% url 'checkout' %}">Ma’lumotlarni buyurtmada yangilash</a>
+  </article>
+  <section id="profile-orders">
   <div class="profile-heading">
     <div><span class="eyebrow">Buyurtmalar tarixi</span><h2>Mening buyurtmalarim</h2></div>
     <a class="button button-dark" href="{% url 'products' %}">Xarid qilish <span aria-hidden="true">→</span></a>
@@ -71,5 +89,44 @@
     <a class="button button-dark" href="{% url 'products' %}">Mahsulotlarni ko‘rish</a>
   </div>
   {% endif %}
+</section>
+
+<section class="profile-store-grid">
+  <article class="profile-store-card" id="store-info">
+    <span class="eyebrow">Magazin haqida</span>
+    <h2>JMmarket</h2>
+    <p>51 ta mahsulot, 12 kategoriya, 2 faol filial va mobilga mos xarid sahifasi.</p>
+    <ul>
+      <li>Yetkazib berish manzilini xaritada belgilash</li>
+      <li>Naqd, terminal yoki Click/Payme to‘lov tanlash</li>
+      <li>Buyurtmalar va ombor holatini kuzatish</li>
+      <li>Mahsulot izohi va baho qoldirish</li>
+    </ul>
+  </article>
+  <article class="profile-support-card" id="support">
+    <span class="eyebrow">Yordam markazi</span>
+    <h2>Admin bilan bog‘lanish</h2>
+    <p>Buyurtma, mahsulot yoki manzil bilan bog‘liq muammo bo‘lsa, xabar yozing.</p>
+    <form method="post" class="profile-support-form">
+      {% csrf_token %}
+      <div class="form-field"><label for="{{ support_form.subject.id_for_label }}">{{ support_form.subject.label }}</label>{{ support_form.subject }}{% if support_form.subject.errors %}<div class="field-error">{{ support_form.subject.errors|join:', ' }}</div>{% endif %}</div>
+      <div class="form-field"><label for="{{ support_form.message.id_for_label }}">{{ support_form.message.label }}</label>{{ support_form.message }}{% if support_form.message.errors %}<div class="field-error">{{ support_form.message.errors|join:', ' }}</div>{% endif %}</div>
+      <button class="button button-dark" type="submit">Adminga yuborish <span aria-hidden="true">→</span></button>
+    </form>
+    {% if support_messages %}
+    <div class="support-history">
+      <h3>Yuborilgan xabarlar</h3>
+      {% for support in support_messages %}
+      <div class="support-message">
+        <strong>{{ support.subject }}</strong>
+        <p>{{ support.message }}</p>
+        <small>{{ support.get_status_display }} · {{ support.created_at|date:"d.m.Y H:i" }}</small>
+        {% if support.admin_reply %}<div class="support-reply"><b>Admin javobi:</b> {{ support.admin_reply }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+</section>
 </section>
 {% endblock %}

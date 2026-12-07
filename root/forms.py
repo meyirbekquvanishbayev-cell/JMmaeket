@@ -6,7 +6,15 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.validators import MinValueValidator
 
-from .models import Branch, Category, Order, Product, ProductComment, ProductReview
+from .models import (
+    Branch,
+    Category,
+    Order,
+    Product,
+    ProductComment,
+    ProductReview,
+    SupportMessage,
+)
 
 
 class RegistrationForm(UserCreationForm):
@@ -98,6 +106,25 @@ class ProductCommentForm(forms.ModelForm):
                 "placeholder": "Mahsulot haqida qisqa izoh yozing",
                 "maxlength": "500",
                 "rows": "4",
+            }),
+        }
+
+
+class SupportMessageForm(forms.ModelForm):
+    class Meta:
+        model = SupportMessage
+        fields = ["subject", "message"]
+        labels = {
+            "subject": "Muammo mavzusi",
+            "message": "Nima yuz berdi?",
+        }
+        widgets = {
+            "subject": forms.TextInput(attrs={
+                "placeholder": "Masalan: Buyurtma #12 holati noto‘g‘ri",
+            }),
+            "message": forms.Textarea(attrs={
+                "placeholder": "Muammo yoki savolingizni batafsil yozing",
+                "rows": "5",
             }),
         }
 
