@@ -903,6 +903,192 @@ body{
   border-top:1px solid #242329;
 }
 
+/* Zento marketplace composition */
+.topbar{
+  background:#f3f2f6;
+  color:#70727c;
+  border-bottom:1px solid #e8e7ed;
+  font-size:10px;
+}
+.topbar-row{
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.topbar nav{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.topbar nav a{
+  color:#70727c;
+  font-weight:700;
+  transition:color .18s;
+}
+.topbar nav a:hover{color:#6c3cf0}
+.hero-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:16px;
+  margin-top:28px;
+}
+.hero-grid>.hero{
+  width:100%;
+  margin:0;
+}
+.hero-stack{
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:16px;
+}
+.mini-banner{
+  min-height:242px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+  padding:22px;
+  border:1px solid #e7e7ec;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff0ca,#ffe7ad);
+  box-shadow:0 12px 35px rgba(49,38,82,.07);
+  transition:transform .22s, box-shadow .22s;
+}
+.mini-banner:nth-child(2){
+  background:linear-gradient(145deg,#dff8e9,#caf0dc);
+}
+.mini-banner:hover{
+  transform:translateY(-3px);
+  box-shadow:0 18px 42px rgba(49,38,82,.12);
+}
+.mini-banner .tag,
+.promo-tag{
+  align-self:flex-start;
+  margin-bottom:auto;
+  padding:6px 10px;
+  border-radius:99px;
+  background:#6c3cf0;
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+  box-shadow:0 8px 18px rgba(108,60,240,.12);
+}
+.mini-banner h3{
+  margin:12px 0 4px;
+  font-size:17px;
+  color:#1f2026;
+}
+.mini-banner p{
+  margin:0;
+  color:#70727c;
+  font-size:11px;
+}
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.quick{
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:7px;
+  border:1px solid #e7e7ec;
+  border-radius:14px;
+  background:#f5f5f7;
+  color:#1f2026;
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  transition:transform .2s, border-color .2s, background .2s;
+}
+.quick b{
+  font-size:20px;
+}
+.quick:hover{
+  transform:translateY(-3px);
+  border-color:#d9d0ff;
+  background:#eee9ff;
+}
+.wide-banner{
+  min-height:210px;
+  display:flex;
+  align-items:center;
+  margin-top:35px;
+  margin-bottom:70px;
+  padding:32px 38px;
+  overflow:hidden;
+  position:relative;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 88% 40%,rgba(255,255,255,.18),transparent 14rem),
+    linear-gradient(105deg,#25114f,#7d4ef4);
+  color:#fff;
+  box-shadow:0 22px 55px rgba(65,42,127,.16);
+}
+.wide-banner:after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  right:-70px;
+  top:-95px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 56px rgba(255,255,255,.025);
+}
+.wide-banner>div{
+  max-width:600px;
+  position:relative;
+  z-index:2;
+}
+.wide-banner h2{
+  margin:12px 0 8px;
+  font-size:30px;
+  letter-spacing:-1px;
+}
+.wide-banner p{
+  margin:0 0 14px;
+  color:#e4dcff;
+  font-size:12px;
+}
+.wide-banner-link{
+  display:inline-flex;
+  padding:10px 14px;
+  border-radius:9px;
+  background:#fff;
+  color:#25114f;
+  font-size:11px;
+  font-weight:800;
+}
+.wide-banner .promo-tag{
+  background:#ffd43b;
+  color:#1f2026;
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .mini-banner{min-height:180px}
+  .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .topbar{display:none}
+  .header-inner{height:68px}
+  .hero-grid{margin-top:15px}
+  .hero-grid>.hero{min-height:430px}
+  .hero-stack{grid-template-columns:1fr}
+  .mini-banner{min-height:150px}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wide-banner{min-height:230px;margin-bottom:55px;padding:26px 22px}
+  .wide-banner h2{font-size:24px}
+}
+
 /* Zento signup visual copy */
 .auth-wrap{
   min-height:66vh;
