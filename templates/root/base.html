@@ -20,7 +20,11 @@
       </nav>
       <div class="account-links">
         {% if user.is_authenticated %}
-          <a class="account-link" href="{% url 'profile' %}">{{ user.username }}</a>
+          {% if user.is_staff or user.is_superuser %}
+            <a class="account-link" href="{% url 'admin:index' %}">Boshqaruv</a>
+          {% else %}
+            <a class="account-link" href="{% url 'profile' %}">Mening profilim</a>
+          {% endif %}
           <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="logout-button" type="submit">Chiqish</button></form>
         {% else %}
           <a class="account-link" href="{% url 'login' %}">Kirish</a>

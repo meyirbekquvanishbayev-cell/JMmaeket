@@ -116,6 +116,8 @@ class AdminFeaturesTests(TestCase):
         user = get_user_model().objects.get(username="mijoz2026")
         self.assertEqual(user.email, "mijoz2026@example.com")
         self.assertEqual(user.customer_profile.phone, "+998901234567")
+        self.assertFalse(user.is_staff)
+        self.assertFalse(user.is_superuser)
 
     def test_dashboard_shows_store_metrics_and_low_stock(self):
         response = self.client.get(reverse("admin:index"))

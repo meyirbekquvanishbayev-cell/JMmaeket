@@ -81,6 +81,9 @@ class RegistrationForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data["email"].strip()
+        user.is_staff = False
+        user.is_superuser = False
+        user.is_active = True
         if commit:
             user.save()
         return user

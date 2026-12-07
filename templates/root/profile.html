@@ -3,7 +3,7 @@
 {% block content %}
 <section class="container page-intro">
   <span class="eyebrow">JMmarket hisobingiz</span>
-  <h1>Salom, {{ user.username }}</h1>
+  <h1>Salom, {% if user.customer_profile.customer_name %}{{ user.customer_profile.customer_name }}{% else %}{{ user.username }}{% endif %}</h1>
   <p>
     {% if user.email %}{{ user.email }} · {% endif %}
     {% if user.customer_profile.phone %}{{ user.customer_profile.phone }} · {% endif %}
