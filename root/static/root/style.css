@@ -364,6 +364,106 @@ h1,h2,h3,p{margin-top:0}
   .profile-store-grid{grid-template-columns:1fr}
   .profile-store-card,.profile-support-card{padding:15px}
 }
+
+/* Zento marketplace background palette: copy only visual background surfaces */
+:root{
+  --zento-primary:#6c3cf0;
+  --zento-primary2:#8b5cf6;
+  --zento-soft:#f5f5f7;
+  --zento-line:#e7e7ec;
+  --zento-hot:#ff3b57;
+  --zento-yellow:#ffd43b;
+  --zento-green:#16a36a;
+  --paper:#ffffff;
+  --white:#ffffff;
+  --line:#e7e7ec;
+  --soft:#f5f5f7;
+}
+body{
+  background:#ffffff;
+  background-image:none;
+  color:#1f2026;
+}
+.site-header{
+  background:#ffffff;
+  border-bottom:1px solid #e7e7ec;
+  box-shadow:none;
+}
+.brand,.main-nav,.main-nav a,.account-link,.account-links,.logout-button{
+  color:#1f2026;
+}
+.main-nav a:hover,.account-link:hover,.logout-button:hover{
+  color:#6c3cf0;
+}
+.brand-mark{
+  background:#6c3cf0;
+  color:#ffffff;
+}
+.cart-link,.register-link{
+  border-color:#e7e7ec;
+  background:#ffffff;
+  color:#1f2026;
+}
+.cart-link:hover,.register-link:hover{
+  border-color:#8b5cf6;
+  background:#eee9ff;
+  color:#6c3cf0;
+}
+.hero{
+  border:0;
+  background:linear-gradient(120deg,#e4dcff,#c9f3ff);
+  box-shadow:none;
+}
+.hero h1,.hero-copy>p,.hero-copy .eyebrow{
+  color:#1f2026;
+}
+.hero h1 span{color:#6c3cf0}
+.hero-copy>p{color:#70727c}
+.search-form{
+  border-color:#e7e7ec;
+  background:#ffffff;
+}
+.hero-search button,.button-dark,.checkout-submit{
+  background:#6c3cf0;
+  color:#ffffff;
+}
+.hero-search button:hover,.button-dark:hover,.checkout-submit:hover{
+  background:#5030bd;
+  color:#ffffff;
+}
+.category-chip,.product-card,.filter-panel,.cart-item,.cart-summary,
+.checkout-form,.checkout-summary,.auth-card,.order-card,.feedback-card,
+.success-card,.review-card,.delivery-note,.quality-note,.use-case-box,
+.review-empty,.matcher-form,.matcher-aside{
+  background:#ffffff;
+  border-color:#e7e7ec;
+  box-shadow:0 12px 36px rgba(41,30,77,.08);
+}
+.category-chip:hover,.category-chip.is-active,
+.chip-icon,.quality-icon,.matcher-aside-icon,.review-empty-icon,
+.feedback-product-icon{
+  background:#eee9ff;
+  border-color:#d9d0ff;
+  color:#6c3cf0;
+}
+.product-image,.detail-image,.cart-thumb{
+  background:#f4f4f6;
+}
+.image-placeholder{
+  background:#f5f5f7;
+  color:#8b80a6;
+}
+.add-button{
+  background:#6c3cf0;
+  color:#ffffff;
+}
+.add-button:hover{
+  background:#5030bd;
+}
+.site-footer{
+  background:#26252b;
+  border-top-color:#26252b;
+}
 @media(max-width:900px){.header-inner{gap:16px}.main-nav{gap:20px}.account-links{gap:8px}}
 @media(max-width:900px){.order-card{grid-template-columns:120px minmax(0,1fr) 145px;gap:12px}}
 @media(max-width:650px){.header-inner{gap:6px}.brand{font-size:15px;gap:6px}.brand-mark{width:29px;height:29px}.main-nav{flex:1;justify-content:center;gap:5px}.main-nav a:first-child,.main-nav a:nth-child(2){display:none}.main-nav a{font-size:10px;white-space:nowrap}.account-links{gap:5px}.account-link{font-size:10px;max-width:44px}.register-link{display:none}.logout-button{font-size:10px}.cart-link{padding:7px 8px;font-size:11px;gap:5px}.cart-link span{font-size:14px}.auth-card{padding:24px 19px}.auth-card h1{font-size:27px}.order-card{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px}.order-main{grid-column:1}.order-products{grid-column:1/-1;padding-top:7px;border-top:1px solid var(--line)}.order-end{grid-column:2;grid-row:1;align-items:end}.profile-heading{align-items:start}.profile-heading h2{font-size:20px}.profile-heading .button{padding:0 11px;font-size:10px}.order-status{font-size:8px}}
@@ -561,4 +661,75 @@ body{
 .site-footer{background:var(--black);border-top:1px solid #493427}
 .footer-inner p,.footer-inner>span,.footer-brand{color:var(--cream)}
 @media(max-width:650px){.payment-grid{grid-template-columns:1fr}.payment-card{min-height:68px}.delivery-map-frame #delivery-map,.delivery-map-fallback{height:300px}}
+
+/* Zento final visual override - background surfaces only */
+body{
+  background:#ffffff;
+  background-image:none;
+  color:#1f2026;
+}
+.site-header{
+  background:#ffffff;
+  border-bottom-color:#e7e7ec;
+  box-shadow:none;
+}
+.brand,.main-nav,.main-nav a,.account-link,.account-links,.logout-button{
+  color:#1f2026;
+}
+.main-nav a:hover,.account-link:hover,.logout-button:hover,
+.text-link:hover,.continue-link:hover{color:#6c3cf0}
+.brand-mark{background:#6c3cf0;color:#ffffff}
+.cart-link,.register-link{
+  border-color:#e7e7ec;
+  background:#ffffff;
+  color:#1f2026;
+}
+.cart-link:hover,.register-link:hover{
+  border-color:#8b5cf6;
+  background:#eee9ff;
+  color:#6c3cf0;
+}
+.hero{
+  border:0;
+  background:linear-gradient(120deg,#e4dcff,#c9f3ff);
+  box-shadow:none;
+}
+.hero h1,.hero-copy>p,.hero-copy .eyebrow{
+  color:#1f2026;
+}
+.hero h1 span{color:#6c3cf0}
+.hero-copy>p{color:#70727c}
+.hero-search button,.button-dark,.checkout-submit{
+  background:#6c3cf0;
+  color:#ffffff;
+}
+.hero-search button:hover,.button-dark:hover,.checkout-submit:hover{
+  background:#5030bd;
+  color:#ffffff;
+}
+.category-chip,.product-card,.filter-panel,.cart-item,.cart-summary,
+.checkout-form,.checkout-summary,.auth-card,.order-card,.feedback-card,
+.success-card,.review-card,.delivery-note,.quality-note,.use-case-box,
+.review-empty,.matcher-form,.matcher-aside,.profile-info-card,
+.profile-store-card,.profile-support-card{
+  background:#ffffff;
+  border-color:#e7e7ec;
+  box-shadow:0 12px 36px rgba(41,30,77,.08);
+}
+.product-image,.detail-image,.cart-thumb{
+  background:#f4f4f6;
+}
+.image-placeholder{
+  background:#f5f5f7;
+  color:#8b80a6;
+}
+.category-chip:hover,.category-chip.is-active,
+.chip-icon,.quality-icon,.matcher-aside-icon,.review-empty-icon,
+.feedback-product-icon{
+  background:#eee9ff;
+  border-color:#d9d0ff;
+  color:#6c3cf0;
+}
+.add-button{background:#6c3cf0;color:#ffffff}
+.add-button:hover{background:#5030bd}
 @media(max-width:650px){.branch-grid{grid-template-columns:1fr}}
